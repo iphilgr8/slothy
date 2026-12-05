@@ -47,13 +47,13 @@ verspannt bis aufrecht und topfit.
 - Verlauf der letzten Trainings
 
 ### 5. Maskottchen Slothy
-- 11 Illustrationen (Level 0–10) als SVG im selben Stil wie die Icons
-  - Level 0: krummer Rücken, Schmerzen, grummelig
-  - Level 5: schon aufrechter, motiviert
-  - Level 10: kerzengerade, fit, strahlend
+- 5 Illustrationen (Level 1–5) als SVG, fertig in `src/assets/slothy/slothy-level-N.svg`
+  - Level 1: Handy-Buckel · 2: Verspannt · 3: Wird wach · 4: Fit · 5: Superstar
 - Level steigt durch Training und sinkt langsam bei mehreren Tagen Pause
 - Startwerte (später anpassbar): Fitnesspunkte 0–100, abgeschlossenes Training +8,
-  ab dem 2. Tag ohne Training −5 pro Tag, Level = Punkte / 10
+  ab dem 2. Tag ohne Training −5 pro Tag, Level = min(5, Punkte / 20 abgerundet + 1)
+- Farben der Bilder (für einheitliche Icons): Braun #A47E5C, Dunkelbraun #5B4130,
+  Creme #F4E6D0, Grün #2F6B4F, Koralle #F06A4A, Gelb #F2B544, Blau #6E8FB8
 
 ### 6. Erinnerung beim Öffnen
 - Slothy kommentiert den Stand, z. B. „Du warst 2 Tage weg – mein Rücken!“
@@ -78,4 +78,6 @@ verspannt bis aufrecht und topfit.
 ## Entwicklung
 - `npm run dev` – Entwicklungsserver, auch im WLAN erreichbar (für Tests am Handy)
 - `npm run build` – Typprüfung + fertige Version in `dist/`
+- `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
+- GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
