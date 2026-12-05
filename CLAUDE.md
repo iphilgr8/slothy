@@ -81,3 +81,4 @@ verspannt bis aufrecht und topfit.
 - `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
+- Design-System: UI-Bausteine in `src/components/ui/` (Button, Card, Chip, Stepper …), UI-Icons in `src/components/icons.tsx`, Testseite unter `/design` – neue Oberflächen immer aus diesen Bausteinen bauen

@@ -1,0 +1,46 @@
+import type { SVGProps } from 'react'
+
+/** Einheitliche UI-Icons: runde Linien, 2.4 Strichstärke, passend zum Slothy-Stil. */
+type P = SVGProps<SVGSVGElement> & { size?: number }
+
+const base = (size = 24): SVGProps<SVGSVGElement> => ({
+  width: size,
+  height: size,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2.4,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+})
+
+export const PlayIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+)
+export const PauseIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M8 5v14M16 5v14" /></svg>
+)
+export const SkipIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M5 5l9 7-9 7z" fill="currentColor" /><path d="M18 5v14" /></svg>
+)
+export const PlusIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 5v14M5 12h14" /></svg>
+)
+export const CheckIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+)
+export const EditIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+)
+export const TrashIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" /></svg>
+)
+export const SearchIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+)
+export const FlameIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 2-7 1.5 1 2.5 2.5 2.5 4 1-2 1.5-5 1.5-8z" /></svg>
+)
+export const ClockIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+)

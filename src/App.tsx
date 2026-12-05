@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import ExercisesPage from './pages/ExercisesPage'
 import WorkoutsPage from './pages/WorkoutsPage'
 import ProgressPage from './pages/ProgressPage'
+import DesignPage from './pages/DesignPage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/uebungen" element={<ExercisesPage />} />
           <Route path="/trainings" element={<WorkoutsPage />} />
           <Route path="/fortschritt" element={<ProgressPage />} />
+          <Route path="/design" element={<DesignPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

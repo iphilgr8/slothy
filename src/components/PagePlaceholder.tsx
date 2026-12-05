@@ -1,12 +1,16 @@
-type Props = { title: string; text: string }
+import type { ReactNode } from 'react'
+import PageHeader from './ui/PageHeader'
 
-export default function PagePlaceholder({ title, text }: Props) {
+type Props = { title: string; text: string; children?: ReactNode }
+
+export default function PagePlaceholder({ title, text, children }: Props) {
   return (
     <section>
-      <h1 className="text-3xl font-extrabold text-forest">{title}</h1>
-      <div className="mt-6 rounded-3xl border-2 border-dashed border-bark/25 bg-white/60 p-8 text-center text-bark">
+      <PageHeader title={title} />
+      <div className="rounded-3xl border-2 border-dashed border-bark/30 bg-white/60 p-8 text-center text-bark">
         {text}
       </div>
+      {children}
     </section>
   )
 }

@@ -66,7 +66,7 @@ const tabs: Tab[] = [
 export default function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 pb-[env(safe-area-inset-bottom)]">
-      <div className="mb-3 flex max-w-md justify-around rounded-3xl bg-white/90 px-2 py-2 shadow-lg shadow-bark/10 backdrop-blur mx-3 sm:mx-auto">
+      <div className="mb-3 flex max-w-md justify-around rounded-3xl bg-white/95 px-2 py-2 shadow-soft ring-1 ring-sand backdrop-blur mx-3 sm:mx-auto">
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}
@@ -74,7 +74,7 @@ export default function BottomNav() {
             end={tab.to === '/'}
             className={({ isActive }) =>
               `flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-xs font-bold transition-colors ${
-                isActive ? 'bg-forest text-cream' : 'text-bark hover:text-forest'
+                isActive ? 'bg-forest text-white' : 'text-bark-dark/70 hover:text-forest'
               }`
             }
           >
