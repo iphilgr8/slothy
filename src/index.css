@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-forest: #2F5D3A;
+  --color-forest-light: #4E8A5C;
+  --color-cream: #FBF6EC;
+  --color-bark: #8B5E3C;
+  --color-bark-dark: #5A3D27;
+  --color-sunny: #FFB938;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-cream text-bark-dark font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
