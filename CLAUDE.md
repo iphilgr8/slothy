@@ -82,3 +82,9 @@ verspannt bis aufrecht und topfit.
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
 - Design-System: UI-Bausteine in `src/components/ui/` (Button, Card, Chip, Stepper …), UI-Icons in `src/components/icons.tsx`, Testseite unter `/design` – neue Oberflächen immer aus diesen Bausteinen bauen
+
+## Zusammenarbeit
+- Selbstständig arbeiten, nur das Wichtigste fragen; Entscheidungen kurz in der Zusammenfassung nennen
+- Ich bin Einsteiger: wenn ich etwas tun muss, knapp aber genau sagen was (welches Fenster, welcher Befehl, was anklicken)
+- Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
+- Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
