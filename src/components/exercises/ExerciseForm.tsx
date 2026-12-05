@@ -85,8 +85,8 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
           value={measure}
           onChange={setMeasure}
           options={[
-            { value: 'time', label: 'Dauer', icon: <ClockIcon size={18} /> },
-            { value: 'reps', label: 'Wiederholungen', icon: <RepeatIcon size={18} /> },
+            { value: 'time', label: 'Dauer', icon: <ClockIcon size={22} /> },
+            { value: 'reps', label: 'Wiederholungen', icon: <RepeatIcon size={22} /> },
           ]}
         />
         {measure === 'time' ? (

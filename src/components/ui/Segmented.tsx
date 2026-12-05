@@ -14,7 +14,7 @@ export default function Segmented<T extends string>({ options, value, onChange, 
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-extrabold transition ${
+          className={`flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-sm font-extrabold transition ${
             value === o.value ? 'bg-white text-forest shadow-soft' : 'text-bark-dark/70'
           }`}
         >

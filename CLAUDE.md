@@ -93,3 +93,20 @@ verspannt bis aufrecht und topfit.
 - Ich bin Einsteiger: wenn ich etwas tun muss, knapp aber genau sagen was (welches Fenster, welcher Befehl, was anklicken)
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
 - Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
+
+## Aktueller Stand (zuletzt aktualisiert: 05.12.2026)
+Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
+
+**Fertig**
+- Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
+- Slothy-Maskottchen Level 1–5 als SVG
+- 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
+- 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per ↑/↓, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
+- Feinschliff: runder Plus-Button (`components/ui/Fab.tsx`) statt Text-Button, Filterleiste ohne Scrollbalken (`no-scrollbar`), Icons Dauer (Uhr) / Wiederholungen (Kreispfeile) im gleichen Stil und größer
+
+**Als Nächstes**
+- 3. Trainingsmodus (▶ auf der Trainingskarte zeigt bisher nur einen Hinweis): Countdown, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Ton + Vibration, Wake Lock, Erfolgs-Screen; Trainings dabei als erledigt speichern (für Fortschritt)
+- 4. Fortschritt, 5. Slothy-Level-Logik, 6. Begrüßung beim Öffnen
+
+**Offen**
+- „Powered by Netlify“-Badge: Netlify blendet es im kostenlosen Tarif selbst ein, im Code nicht entfernbar. Lösung wäre ein Umzug zu einem Hoster ohne Badge (z. B. Cloudflare Pages) – Entscheidung steht aus.

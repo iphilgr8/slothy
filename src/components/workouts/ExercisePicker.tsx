@@ -33,7 +33,7 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
           className="h-12 w-full rounded-full bg-white pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
         />
       </div>
-      <div className="-mx-5 mb-4 flex gap-2 overflow-x-auto px-5 pb-1">
+      <div className="-mx-5 mb-4 flex gap-2 no-scrollbar overflow-x-auto px-5 py-1">
         <Chip selected={filter === null} onClick={() => setFilter(null)}>Alle</Chip>
         {CATEGORY_ORDER.map((c) => (
           <Chip key={c} tone={CATEGORIES[c].tone} selected={filter === c} onClick={() => setFilter(filter === c ? null : c)} className="shrink-0">

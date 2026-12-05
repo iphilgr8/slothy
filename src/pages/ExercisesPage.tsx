@@ -11,6 +11,7 @@ import ExerciseCard from '../components/exercises/ExerciseCard'
 import ExerciseDetail from '../components/exercises/ExerciseDetail'
 import ExerciseForm from '../components/exercises/ExerciseForm'
 import { PlusIcon, SearchIcon } from '../components/icons'
+import Fab from '../components/ui/Fab'
 
 type View = { mode: 'detail'; exercise: Exercise } | { mode: 'edit'; exercise?: Partial<Exercise> } | null
 
@@ -53,7 +54,7 @@ export default function ExercisesPage() {
         />
       </div>
 
-      <div className="-mx-5 mb-5 flex gap-2 overflow-x-auto px-5 pb-1">
+      <div className="-mx-5 mb-5 flex gap-2 no-scrollbar overflow-x-auto px-5 py-1">
         <Chip selected={filter === null} onClick={() => setFilter(null)}>Alle</Chip>
         {CATEGORY_ORDER.map((c) => (
           <Chip key={c} tone={CATEGORIES[c].tone} selected={filter === c} onClick={() => setFilter(filter === c ? null : c)} className="shrink-0">
@@ -88,12 +89,7 @@ export default function ExercisesPage() {
         </button>
       )}
 
-      {/* schwebender Button zum Hinzufügen */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-28 z-20 mx-auto flex max-w-md justify-end px-5 landscape:bottom-20 landscape:max-w-3xl">
-        <Button variant="accent" icon={<PlusIcon />} className="pointer-events-auto shadow-soft" onClick={() => addNew()}>
-          Neue Übung
-        </Button>
-      </div>
+      <Fab label="Neue Übung" onClick={() => addNew()} />
 
       <Sheet open={view?.mode === 'detail'} onClose={close}>
         {view?.mode === 'detail' && (

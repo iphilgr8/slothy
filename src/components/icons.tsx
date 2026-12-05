@@ -51,7 +51,7 @@ export const NoneIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8" /><path d="M6.5 17.5l11-11" /></svg>
 )
 export const RepeatIcon = ({ size, ...p }: P) => (
-  <svg {...base(size)} {...p}><path d="M5 11V9.5A3.5 3.5 0 0 1 8.5 6H18" /><path d="M15 3l3 3-3 3" /><path d="M19 13v1.5a3.5 3.5 0 0 1-3.5 3.5H6" /><path d="M9 21l-3-3 3-3" /></svg>
+  <svg {...base(size)} {...p}><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3" /><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3" /><path d="M17.8 3.2v3.6h-3.6" /><path d="M6.2 20.8v-3.6h3.6" /></svg>
 )
 export const ArrowUpIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M12 19V5" /><path d="M6 11l6-6 6 6" /></svg>

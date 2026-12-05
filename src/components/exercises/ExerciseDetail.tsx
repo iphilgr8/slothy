@@ -18,7 +18,7 @@ export default function ExerciseDetail({ exercise, onEdit, onDelete }: Props) {
         <div className="mt-2 flex items-center gap-2">
           <Chip tone={cat.tone}>{cat.label}</Chip>
           <span className="flex items-center gap-1 text-sm font-bold text-bark">
-            {exercise.measure === 'reps' ? <RepeatIcon size={18} /> : <ClockIcon size={18} />} {formatAmount(exercise)}
+            {exercise.measure === 'reps' ? <RepeatIcon size={22} /> : <ClockIcon size={22} />} {formatAmount(exercise)}
           </span>
         </div>
       </div>

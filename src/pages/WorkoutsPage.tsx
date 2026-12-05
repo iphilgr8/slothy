@@ -5,11 +5,10 @@ import { useExercises } from '../store/exercises'
 import { useWorkoutStore } from '../store/workouts'
 import { resolveItems } from '../lib/workout'
 import PageHeader from '../components/ui/PageHeader'
-import Button from '../components/ui/Button'
 import Toast from '../components/ui/Toast'
 import SwipeToDelete from '../components/ui/SwipeToDelete'
 import WorkoutCard from '../components/workouts/WorkoutCard'
-import { PlusIcon } from '../components/icons'
+import Fab from '../components/ui/Fab'
 
 export default function WorkoutsPage() {
   const navigate = useNavigate()
@@ -52,11 +51,7 @@ export default function WorkoutsPage() {
         </div>
       )}
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-28 z-20 mx-auto flex max-w-md justify-end px-5 landscape:bottom-20 landscape:max-w-3xl">
-        <Button variant="accent" icon={<PlusIcon />} className="pointer-events-auto shadow-soft" onClick={() => navigate('/trainings/neu')}>
-          Neues Training
-        </Button>
-      </div>
+      <Fab label="Neues Training" onClick={() => navigate('/trainings/neu')} />
 
       {deleted && (
         <Toast
