@@ -23,7 +23,7 @@ export default function Sheet({ open, onClose, title, children }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative max-h-[92dvh] w-full max-w-md animate-slide-up overflow-y-auto rounded-t-[2rem] bg-cream px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-soft"
+        className="relative max-h-[92dvh] w-full max-w-md landscape:max-w-xl animate-slide-up overflow-y-auto rounded-t-[2rem] bg-cream px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-soft"
       >
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-sand" />
         {title && <h2 className="mb-4 text-2xl font-black text-ink">{title}</h2>}

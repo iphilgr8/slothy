@@ -11,16 +11,25 @@ export const CATEGORIES: Record<Category, { label: string; tone: ChipTone }> = {
 
 export const CATEGORY_ORDER: Category[] = ['ruecken', 'core', 'mobilisation', 'dehnen']
 
+/** Zeit (Countdown) oder Wiederholungen (bestätigen mit „Fertig“) */
+export type Measure = 'time' | 'reps'
+
 export type Exercise = {
   id: string
   name: string
   category: Category
-  /** Standarddauer in Sekunden */
+  /** Standard: 'time' */
+  measure?: Measure
+  /** Standarddauer in Sekunden (bei measure 'time') */
   duration: number
+  /** Anzahl Wiederholungen (bei measure 'reps') */
+  reps?: number
   /** kurze Anleitung, 2–3 Sätze */
   instructions: string
-  /** Schlüssel des Icons aus EXERCISE_POSES */
-  icon: string
+  /** Schlüssel des Icons aus EXERCISE_POSES; leer = kein Icon */
+  icon?: string
+  /** eigenes Bild (verkleinert, als data-URL) – hat Vorrang vor icon */
+  image?: string
   /** true = vom Nutzer angelegt */
   custom?: boolean
 }

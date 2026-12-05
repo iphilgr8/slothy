@@ -71,7 +71,7 @@ export default function DesignPage() {
         <div className="grid grid-cols-4 gap-3">
           {DEFAULT_EXERCISES.map((e) => (
             <div key={e.id} className="text-center">
-              <ExerciseIcon icon={e.icon} category={e.category} size={64} className="mx-auto" />
+              <ExerciseIcon icon={e.icon ?? 'stehen'} category={e.category} size={64} className="mx-auto" />
               <p className="mt-1 text-[10px] leading-tight font-bold">{e.name}</p>
             </div>
           ))}

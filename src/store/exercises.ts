@@ -13,6 +13,8 @@ type ExerciseState = {
   hidden: string[]
   save: (exercise: Exercise) => void
   remove: (id: string) => void
+  /** gelöschte Übung zurückholen (Rückgängig) */
+  undoRemove: (exercise: Exercise) => void
   restoreDefaults: () => void
 }
 
@@ -39,6 +41,12 @@ export const useExerciseStore = create<ExerciseState>()(
           isDefault(id)
             ? { hidden: [...s.hidden, id] }
             : { custom: s.custom.filter((e) => e.id !== id) },
+        ),
+      undoRemove: (exercise) =>
+        set((s) =>
+          isDefault(exercise.id)
+            ? { hidden: s.hidden.filter((h) => h !== exercise.id) }
+            : { custom: [...s.custom, exercise] },
         ),
       restoreDefaults: () => set({ overrides: {}, hidden: [] }),
     }),

@@ -8,8 +8,8 @@ import DesignPage from './pages/DesignPage'
 
 export default function App() {
   return (
-    <div className="mx-auto flex h-full max-w-md flex-col">
-      <main className="flex-1 overflow-y-auto px-5 pt-6 pb-28">
+    <div className="mx-auto flex min-h-full max-w-md flex-col landscape:max-w-3xl">
+      <main className="flex-1 px-5 pt-6 pb-44 landscape:pt-4 landscape:pb-32">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/uebungen" element={<ExercisesPage />} />

@@ -56,7 +56,7 @@ export const EXERCISE_POSES: Record<string, Pose> = {
   sitzen: { head: [24, 20], torso: [[24, 52], [28, 27]], limbs: [[[24, 52], [52, 52]], [[28, 32], [46, 46]]] },
 }
 
-const BG: Record<Category, string> = {
+export const CATEGORY_BG: Record<Category, string> = {
   ruecken: '#DDEBE2',
   core: '#FDE3DC',
   mobilisation: '#E3EBF5',
@@ -72,7 +72,7 @@ export default function ExerciseIcon({ icon, category, size = 56, className = ''
   const [hx, hy] = pose.head
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`} aria-hidden="true">
-      <circle cx="32" cy="32" r="32" fill={BG[category]} />
+      <circle cx="32" cy="32" r="32" fill={CATEGORY_BG[category]} />
       {pose.prop === 'wall' && <path d="M24 4 V55" stroke="#5B4130" strokeOpacity=".3" strokeWidth="3" strokeLinecap="round" />}
       {pose.prop === 'door' && <path d="M19 55 V6 H8" stroke="#5B4130" strokeOpacity=".3" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {!pose.noGround && <path d="M7 56.5 H57" stroke="#5B4130" strokeOpacity=".22" strokeWidth="3" strokeLinecap="round" />}

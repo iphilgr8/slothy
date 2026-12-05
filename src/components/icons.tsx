@@ -44,3 +44,9 @@ export const FlameIcon = ({ size, ...p }: P) => (
 export const ClockIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
 )
+export const CameraIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><circle cx="12" cy="12.5" r="3.5" /></svg>
+)
+export const NoneIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8" /><path d="M6.5 17.5l11-11" /></svg>
+)

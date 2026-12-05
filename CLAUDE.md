@@ -23,13 +23,14 @@ verspannt bis aufrecht und topfit.
 ### 1. Übungsbibliothek
 - ca. 30 vorgefertigte Bodyweight-Übungen für die Haltung: Rücken- und Core-Kräftigung,
   Mobilisation, Dehnen
-- je Übung: Name, Kategorie, Standarddauer in Sekunden, kurze Anleitung (2–3 Sätze), Icon
+- je Übung: Name, Kategorie, Art (Dauer in Sekunden ODER Wiederholungen), kurze Anleitung (2–3 Sätze), Bild: Figuren-Icon, eigenes Foto (Galerie/Kamera) oder keins
+- Löschen per Wischen nach links oder in der Detail-Ansicht, jeweils mit „Rückgängig“
 - Icons als SVG in einem einheitlichen, verspielten Stil
 - eigene Übungen hinzufügen, bearbeiten, löschen
 
 ### 2. Trainingspläne
 - eigene Trainings aus Übungen zusammenstellen und Reihenfolge ändern
-- jede Übung ist zeitbasiert (z. B. 45 s Plank, 90 s Dehnen)
+- Übungen sind zeitbasiert (z. B. 45 s Plank) oder nach Wiederholungen (Trainingsmodus: „Fertig“-Button statt Countdown)
 - Pause zwischen den Übungen einstellbar
 - Zirkel: Anzahl der Runden einstellbar
 
@@ -78,6 +79,7 @@ verspannt bis aufrecht und topfit.
 ## Entwicklung
 - `npm run dev` – Entwicklungsserver, auch im WLAN erreichbar (für Tests am Handy)
 - `npm run build` – Typprüfung + fertige Version in `dist/`
+- `npm run icons` – PNG-App-Icons aus `public/icon.svg` neu erzeugen (nach Änderung am Icon)
 - `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
 - Online (Netlify, baut automatisch bei jedem Push auf `main`): https://slothy-k0ly.netlify.app
