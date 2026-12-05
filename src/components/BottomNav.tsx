@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { motion } from 'motion/react'
+import { haptic, spring } from '../lib/motion'
 
 type Tab = { to: string; label: string; icon: ReactNode }
 
@@ -72,14 +74,22 @@ export default function BottomNav() {
             key={tab.to}
             to={tab.to}
             end={tab.to === '/'}
+            onClick={() => haptic()}
             className={({ isActive }) =>
-              `flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-xs font-bold transition-colors ${
-                isActive ? 'bg-forest text-white' : 'text-bark-dark/70 hover:text-forest'
+              `relative flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-xs font-bold transition-colors duration-200 ${
+                isActive ? 'text-white' : 'text-bark-dark/70 hover:text-forest'
               }`
             }
           >
-            {tab.icon}
-            <span className="landscape:hidden">{tab.label}</span>
+            {({ isActive }) => (
+              <>
+                {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-2xl bg-forest" transition={spring.bouncy} />}
+                <motion.span className="relative" animate={{ scale: isActive ? 1.08 : 1, y: isActive ? -1 : 0 }} transition={spring.bouncy}>
+                  {tab.icon}
+                </motion.span>
+                <span className="relative landscape:hidden">{tab.label}</span>
+              </>
+            )}
           </NavLink>
         ))}
       </div>

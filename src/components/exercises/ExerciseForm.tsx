@@ -61,7 +61,7 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
   }
 
   const tile = (selected: boolean) =>
-    `flex aspect-square items-center justify-center rounded-full transition active:scale-90 ${selected ? 'ring-4 ring-forest' : ''}`
+    `flex aspect-square items-center justify-center rounded-full press ${selected ? 'ring-4 ring-forest' : ''}`
 
   return (
     <form onSubmit={submit} className="space-y-5">

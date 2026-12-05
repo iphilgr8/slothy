@@ -1,4 +1,6 @@
+import { motion } from 'motion/react'
 import { PlusIcon } from '../icons'
+import { haptic, spring } from '../../lib/motion'
 
 type Props = { label: string; onClick: () => void }
 
@@ -6,14 +8,21 @@ type Props = { label: string; onClick: () => void }
 export default function Fab({ label, onClick }: Props) {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-28 z-20 mx-auto flex max-w-md justify-end px-5 landscape:bottom-20 landscape:max-w-3xl">
-      <button
+      <motion.button
         aria-label={label}
         title={label}
-        onClick={onClick}
-        className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-coral text-white shadow-soft transition hover:bg-coral-dark active:scale-90"
+        onClick={() => {
+          haptic()
+          onClick()
+        }}
+        initial={{ scale: 0, rotate: -90 }}
+        animate={{ scale: 1, rotate: 0 }}
+        whileTap={{ scale: 0.86, rotate: 90 }}
+        transition={spring.bouncy}
+        className="pointer-events-auto flex h-16 w-16 items-center justify-center rounded-full bg-coral text-white shadow-soft hover:bg-coral-dark"
       >
         <PlusIcon size={30} />
-      </button>
+      </motion.button>
     </div>
   )
 }

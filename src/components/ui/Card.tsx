@@ -17,7 +17,7 @@ export default function Card({ tone = 'white', interactive, className = '', ...r
   return (
     <div
       className={`rounded-3xl p-5 shadow-soft ${tones[tone]} ${
-        interactive ? 'cursor-pointer transition active:scale-[0.98]' : ''
+        interactive ? 'cursor-pointer press-soft' : ''
       } ${className}`}
       {...rest}
     />

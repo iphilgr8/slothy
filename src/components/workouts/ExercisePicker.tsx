@@ -49,7 +49,7 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
             <button
               key={e.id}
               onClick={() => toggle(e.id)}
-              className={`flex items-center gap-3 rounded-2xl p-2 pr-4 text-left transition active:scale-[0.98] ${
+              className={`flex items-center gap-3 rounded-2xl p-2 pr-4 text-left press-soft ${
                 n >= 0 ? 'bg-forest-soft ring-2 ring-forest' : 'bg-white'
               }`}
             >

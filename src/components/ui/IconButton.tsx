@@ -19,7 +19,7 @@ export default function IconButton({ label, icon, tone = 'light', size = 'md', c
     <button
       aria-label={label}
       title={label}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full transition active:translate-y-0.5 active:shadow-none disabled:opacity-40 ${dim} ${tones[tone]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full press active:shadow-none disabled:opacity-40 ${dim} ${tones[tone]} ${className}`}
       {...rest}
     >
       {icon}

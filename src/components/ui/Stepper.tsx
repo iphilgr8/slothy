@@ -12,7 +12,7 @@ type Props = {
 export default function Stepper({ label, value, onChange, min = 0, max = 999, step = 1, unit }: Props) {
   const set = (v: number) => onChange(Math.min(max, Math.max(min, v)))
   const btn =
-    'flex h-11 w-11 items-center justify-center rounded-full bg-sand text-2xl font-extrabold text-bark-dark transition active:scale-90 disabled:opacity-30'
+    'flex h-11 w-11 items-center justify-center rounded-full bg-sand text-2xl font-extrabold text-bark-dark press disabled:opacity-30'
   return (
     <div className="flex items-center justify-between gap-3 rounded-2xl bg-white p-2 pl-4 ring-2 ring-sand">
       <span className="text-sm font-bold text-bark-dark">{label}</span>

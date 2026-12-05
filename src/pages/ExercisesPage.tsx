@@ -12,6 +12,8 @@ import ExerciseDetail from '../components/exercises/ExerciseDetail'
 import ExerciseForm from '../components/exercises/ExerciseForm'
 import { PlusIcon, SearchIcon } from '../components/icons'
 import Fab from '../components/ui/Fab'
+import AnimatedList from '../components/ui/AnimatedList'
+import { AnimatePresence } from 'motion/react'
 
 type View = { mode: 'detail'; exercise: Exercise } | { mode: 'edit'; exercise?: Partial<Exercise> } | null
 
@@ -65,13 +67,16 @@ export default function ExercisesPage() {
 
       <p className="mb-3 text-center text-xs text-bark">Tipp: Zum Löschen eine Übung nach links wischen.</p>
 
-      <div className="grid gap-3 landscape:grid-cols-2">
-        {visible.map((e) => (
-          <SwipeToDelete key={e.id} onDelete={() => del(e)}>
+      <AnimatedList
+        className="grid gap-3 landscape:grid-cols-2"
+        items={visible}
+        getKey={(e) => e.id}
+        render={(e) => (
+          <SwipeToDelete onDelete={() => del(e)}>
             <ExerciseCard exercise={e} onClick={() => setView({ mode: 'detail', exercise: e })} />
           </SwipeToDelete>
-        ))}
-      </div>
+        )}
+      />
       {visible.length === 0 && (
         <div className="rounded-3xl border-2 border-dashed border-bark/30 p-6 text-center text-bark">
           <p>Keine Übung gefunden.</p>
@@ -118,17 +123,20 @@ export default function ExercisesPage() {
         )}
       </Sheet>
 
-      {deleted && (
-        <Toast
-          message={`„${deleted.name}“ gelöscht`}
-          actionLabel="Rückgängig"
-          onAction={() => {
-            undoRemove(deleted)
-            setDeleted(null)
-          }}
-          onClose={hideToast}
-        />
-      )}
+      <AnimatePresence>
+        {deleted && (
+          <Toast
+            key={deleted.id}
+            message={`„${deleted.name}“ gelöscht`}
+            actionLabel="Rückgängig"
+            onAction={() => {
+              undoRemove(deleted)
+              setDeleted(null)
+            }}
+            onClose={hideToast}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

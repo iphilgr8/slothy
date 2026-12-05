@@ -18,9 +18,9 @@ export default function Chip({ tone = 'bark', selected, className = '', ...rest 
   return (
     <button
       type="button"
-      className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-bold transition ${
+      className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-bold ${
         selected ? t.strong : t.soft
-      } ${rest.onClick ? 'active:scale-95' : 'pointer-events-none'} ${className}`}
+      } ${rest.onClick ? 'press' : 'pointer-events-none'} ${className}`}
       {...rest}
     />
   )

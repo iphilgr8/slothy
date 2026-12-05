@@ -65,3 +65,6 @@ export const BackIcon = ({ size, ...p }: P) => (
 export const CloseIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M6 6l12 12" /><path d="M18 6L6 18" /></svg>
 )
+export const GripIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M5 8h14" /><path d="M5 12h14" /><path d="M5 16h14" /></svg>
+)
