@@ -101,12 +101,16 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
 - Slothy-Maskottchen Level 1–5 als SVG
 - 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
-- 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per ↑/↓, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
+- 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
+- 3. Trainingsmodus `/training/:id` (`src/pages/TrainingPage.tsx`, ohne Navigation): 5 s Bereit machen, Countdown-Ring, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Wdh.-Übungen mit „Fertig“, Töne per Web Audio (`src/lib/sound.ts`) + Vibration, Wake Lock (`src/hooks/useWakeLock.ts`), Beenden mit Rückfrage, Erfolgs-Screen mit Slothy, Konfetti und Level-Fortschritt
+- Erledigte Trainings werden gespeichert (`src/store/history.ts`); Punkte-/Level-Berechnung nach den Regeln oben in `src/lib/level.ts`
+- Animationen (Bibliothek `motion`, Federn in `src/lib/motion.ts`): Seitenwechsel, gleitende Navigations-Pille, Bottom Sheets zum Wegwischen nach unten, Listen mit Einblenden/Nachrücken (`components/ui/AnimatedList.tsx`), federnde Buttons (CSS-Utility `press`/`press-soft`), wegwischbare Toasts
 - Feinschliff: runder Plus-Button (`components/ui/Fab.tsx`) statt Text-Button, Filterleiste ohne Scrollbalken (`no-scrollbar`), Icons Dauer (Uhr) / Wiederholungen (Kreispfeile) im gleichen Stil und größer
 
 **Als Nächstes**
-- 3. Trainingsmodus (▶ auf der Trainingskarte zeigt bisher nur einen Hinweis): Countdown, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Ton + Vibration, Wake Lock, Erfolgs-Screen; Trainings dabei als erledigt speichern (für Fortschritt)
-- 4. Fortschritt, 5. Slothy-Level-Logik, 6. Begrüßung beim Öffnen
+- 4. Fortschritt-Seite: Streak, Kalender, Verlauf (Daten in `useHistoryStore`)
+- 5./6. Startseite: Slothy mit aktuellem Level (`fitnessPoints`/`levelFor`), Punkte-Balken, Begrüßungs-Kommentar je nach Stand
 
 **Offen**
 - „Powered by Netlify“-Badge: Netlify blendet es im kostenlosen Tarif selbst ein, im Code nicht entfernbar. Lösung wäre ein Umzug zu einem Hoster ohne Badge (z. B. Cloudflare Pages) – Entscheidung steht aus.
+- Testen am PC: `npm run build`, dann `npx vite preview`; Klicktests mit playwright-core + Edge (nicht im Projekt installiert)

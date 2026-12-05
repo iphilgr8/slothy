@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage'
 import ExercisesPage from './pages/ExercisesPage'
 import WorkoutsPage from './pages/WorkoutsPage'
 import WorkoutEditPage from './pages/WorkoutEditPage'
+import TrainingPage from './pages/TrainingPage'
 import ProgressPage from './pages/ProgressPage'
 import DesignPage from './pages/DesignPage'
 import { spring } from './lib/motion'
@@ -15,10 +16,12 @@ const depth = (path: string) => path.split('/').filter(Boolean).length
 export default function App() {
   const location = useLocation()
   const sub = depth(location.pathname) > 1
+  // im Trainingsmodus: ganzer Bildschirm, keine Navigation
+  const focus = location.pathname.startsWith('/training/')
 
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col landscape:max-w-3xl">
-      <main className="flex-1 px-5 pt-6 pb-44 landscape:pt-4 landscape:pb-32">
+      <main className={`flex-1 px-5 ${focus ? 'pt-5 pb-6' : 'pt-6 pb-44 landscape:pt-4 landscape:pb-32'}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
@@ -33,6 +36,7 @@ export default function App() {
               <Route path="/uebungen" element={<ExercisesPage />} />
               <Route path="/trainings" element={<WorkoutsPage />} />
               <Route path="/trainings/:id" element={<WorkoutEditPage />} />
+              <Route path="/training/:id" element={<TrainingPage />} />
               <Route path="/fortschritt" element={<ProgressPage />} />
               <Route path="/design" element={<DesignPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -40,7 +44,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <BottomNav />
+      {!focus && <BottomNav />}
     </div>
   )
 }
