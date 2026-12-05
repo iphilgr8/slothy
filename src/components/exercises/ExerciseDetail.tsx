@@ -4,7 +4,7 @@ import { formatAmount } from '../../lib/format'
 import ExerciseAvatar from './ExerciseAvatar'
 import Button from '../ui/Button'
 import Chip from '../ui/Chip'
-import { ClockIcon, EditIcon, TrashIcon } from '../icons'
+import { ClockIcon, EditIcon, RepeatIcon, TrashIcon } from '../icons'
 
 type Props = { exercise: Exercise; onEdit: () => void; onDelete: () => void }
 
@@ -18,7 +18,7 @@ export default function ExerciseDetail({ exercise, onEdit, onDelete }: Props) {
         <div className="mt-2 flex items-center gap-2">
           <Chip tone={cat.tone}>{cat.label}</Chip>
           <span className="flex items-center gap-1 text-sm font-bold text-bark">
-            {exercise.measure !== 'reps' && <ClockIcon size={18} />} {formatAmount(exercise)}
+            {exercise.measure === 'reps' ? <RepeatIcon size={18} /> : <ClockIcon size={18} />} {formatAmount(exercise)}
           </span>
         </div>
       </div>

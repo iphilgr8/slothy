@@ -10,7 +10,7 @@ import Segmented from '../ui/Segmented'
 import Stepper from '../ui/Stepper'
 import TextArea from '../ui/TextArea'
 import TextField from '../ui/TextField'
-import { CameraIcon, NoneIcon } from '../icons'
+import { CameraIcon, ClockIcon, NoneIcon, RepeatIcon } from '../icons'
 
 type Props = { initial?: Partial<Exercise>; onSave: (e: Exercise) => void; onCancel: () => void }
 
@@ -85,8 +85,8 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
           value={measure}
           onChange={setMeasure}
           options={[
-            { value: 'time', label: '⏱ Dauer' },
-            { value: 'reps', label: '🔁 Wiederholungen' },
+            { value: 'time', label: 'Dauer', icon: <ClockIcon size={18} /> },
+            { value: 'reps', label: 'Wiederholungen', icon: <RepeatIcon size={18} /> },
           ]}
         />
         {measure === 'time' ? (
