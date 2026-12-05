@@ -33,3 +33,22 @@ export type Exercise = {
   /** true = vom Nutzer angelegt */
   custom?: boolean
 }
+
+/** Eine Übung innerhalb eines Trainingsplans */
+export type WorkoutItem = {
+  /** eindeutig im Plan (dieselbe Übung darf mehrfach vorkommen) */
+  uid: string
+  exerciseId: string
+  /** Sekunden bzw. Wiederholungen – je nach Art der Übung; leer = Standard der Übung */
+  amount?: number
+}
+
+export type Workout = {
+  id: string
+  name: string
+  items: WorkoutItem[]
+  /** Pause zwischen den Übungen in Sekunden */
+  rest: number
+  /** Anzahl Runden (Zirkel) */
+  rounds: number
+}

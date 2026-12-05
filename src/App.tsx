@@ -3,6 +3,7 @@ import BottomNav from './components/BottomNav'
 import HomePage from './pages/HomePage'
 import ExercisesPage from './pages/ExercisesPage'
 import WorkoutsPage from './pages/WorkoutsPage'
+import WorkoutEditPage from './pages/WorkoutEditPage'
 import ProgressPage from './pages/ProgressPage'
 import DesignPage from './pages/DesignPage'
 
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/uebungen" element={<ExercisesPage />} />
           <Route path="/trainings" element={<WorkoutsPage />} />
+          <Route path="/trainings/:id" element={<WorkoutEditPage />} />
           <Route path="/fortschritt" element={<ProgressPage />} />
           <Route path="/design" element={<DesignPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
