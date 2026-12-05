@@ -8,6 +8,8 @@ import Stepper from '../components/ui/Stepper'
 import ProgressBar from '../components/ui/ProgressBar'
 import PageHeader from '../components/ui/PageHeader'
 import Slothy, { SLOTHY_LEVELS } from '../components/Slothy'
+import ExerciseIcon from '../components/ExerciseIcon'
+import { DEFAULT_EXERCISES } from '../data/exercises'
 import {
   CheckIcon, ClockIcon, EditIcon, FlameIcon, PauseIcon, PlayIcon, PlusIcon, SearchIcon, SkipIcon, TrashIcon,
 } from '../components/icons'
@@ -63,6 +65,17 @@ export default function DesignPage() {
             ))}
           </div>
         </Card>
+      </Section>
+
+      <Section title="Übungs-Icons">
+        <div className="grid grid-cols-4 gap-3">
+          {DEFAULT_EXERCISES.map((e) => (
+            <div key={e.id} className="text-center">
+              <ExerciseIcon icon={e.icon} category={e.category} size={64} className="mx-auto" />
+              <p className="mt-1 text-[10px] leading-tight font-bold">{e.name}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section title="Farben">
