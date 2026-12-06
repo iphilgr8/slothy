@@ -18,7 +18,12 @@ export type Session = {
 type HistoryState = {
   sessions: Session[]
   add: (s: Omit<Session, 'id' | 'finishedAt'>) => Session
+  remove: (id: string) => void
+  /** gelöschten Eintrag zurückholen */
+  restore: (s: Session) => void
 }
+
+const byDate = (a: Session, b: Session) => a.finishedAt.localeCompare(b.finishedAt)
 
 export const useHistoryStore = create<HistoryState>()(
   persist(
@@ -29,6 +34,8 @@ export const useHistoryStore = create<HistoryState>()(
         set((st) => ({ sessions: [...st.sessions, session] }))
         return session
       },
+      remove: (id) => set((st) => ({ sessions: st.sessions.filter((x) => x.id !== id) })),
+      restore: (s) => set((st) => ({ sessions: [...st.sessions, s].sort(byDate) })),
     }),
     { name: 'slothy-history', version: 1 },
   ),

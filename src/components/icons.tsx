@@ -68,3 +68,6 @@ export const CloseIcon = ({ size, ...p }: P) => (
 export const GripIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M5 8h14" /><path d="M5 12h14" /><path d="M5 16h14" /></svg>
 )
+export const TrophyIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.9" /><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9" /><path d="M12 13v4" /><path d="M8.5 20h7" /></svg>
+)

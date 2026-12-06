@@ -94,7 +94,7 @@ verspannt bis aufrecht und topfit.
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
 - Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
 
-## Aktueller Stand (zuletzt aktualisiert: 05.12.2026)
+## Aktueller Stand (zuletzt aktualisiert: 06.12.2026)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
@@ -107,10 +107,14 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - Animationen (Bibliothek `motion`, Federn in `src/lib/motion.ts`): Seitenwechsel, gleitende Navigations-Pille, Bottom Sheets zum Wegwischen nach unten, Listen mit Einblenden/Nachrücken (`components/ui/AnimatedList.tsx`), federnde Buttons (CSS-Utility `press`/`press-soft`), wegwischbare Toasts
 - Feinschliff: runder Plus-Button (`components/ui/Fab.tsx`) statt Text-Button, Filterleiste ohne Scrollbalken (`no-scrollbar`), Icons Dauer (Uhr) / Wiederholungen (Kreispfeile) im gleichen Stil und größer
 
+- 4. Fortschritt `/fortschritt`: Kacheln (Serie, beste Serie, Trainings, Minuten), Monatskalender mit Trainingstagen (blättern), Verlauf der letzten 20 Trainings, Eintrag wegwischen mit Rückgängig
+- 5./6. Startseite `/`: Tageszeit-Gruß, Serien-Anzeige, Slothy im aktuellen Level mit Sprechblase (Kommentare je nach Stand in `src/lib/stats.ts`, beim Antippen hüpft er und sagt etwas anderes), Level-Karte (`components/LevelCard.tsx`), Vorschlag zum Starten (zuletzt gemachtes Training)
+- Version 1 ist damit komplett. Die Design-Testseite `/design` ist nur noch per Adresse erreichbar.
+
 **Als Nächstes**
-- 4. Fortschritt-Seite: Streak, Kalender, Verlauf (Daten in `useHistoryStore`)
-- 5./6. Startseite: Slothy mit aktuellem Level (`fitnessPoints`/`levelFor`), Punkte-Balken, Begrüßungs-Kommentar je nach Stand
+- Umzug von Netlify zu Cloudflare Pages (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet) – mit dem Nutzer Schritt für Schritt, er braucht dafür ein Cloudflare-Konto
+- danach Feedback vom Handy einarbeiten; später Version 2 (Push-Erinnerungen)
 
 **Offen**
-- „Powered by Netlify“-Badge: Netlify blendet es im kostenlosen Tarif selbst ein, im Code nicht entfernbar. Lösung wäre ein Umzug zu einem Hoster ohne Badge (z. B. Cloudflare Pages) – Entscheidung steht aus.
+- Ideen: Level-Up-Konfetti auch auf der Startseite, Erinnerung per lokaler Benachrichtigung, Daten-Export/-Import (Backup, da alles nur im Browser liegt)
 - Testen am PC: `npm run build`, dann `npx vite preview`; Klicktests mit playwright-core + Edge (nicht im Projekt installiert)
