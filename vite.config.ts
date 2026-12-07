@@ -13,6 +13,8 @@ export default defineConfig({
       workbox: {
         // auch Bilder und die (lateinische) Schrift offline verfügbar machen
         globPatterns: ['**/*.{js,css,html,svg,png}', '**/nunito-latin-wght-*.woff2'],
+        // Erinnerungen fürs Trainingsziel (public/reminder-sw.js)
+        importScripts: ['reminder-sw.js'],
       },
       manifest: {
         name: 'Slothy – Haltungstraining',

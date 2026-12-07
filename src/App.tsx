@@ -9,12 +9,14 @@ import TrainingPage from './pages/TrainingPage'
 import ProgressPage from './pages/ProgressPage'
 import DesignPage from './pages/DesignPage'
 import { spring } from './lib/motion'
+import { useGoalReminders } from './hooks/useGoalReminders'
 
 /** Unterseiten (z. B. /trainings/abc) schieben sich wie am iPhone von rechts herein */
 const depth = (path: string) => path.split('/').filter(Boolean).length
 
 export default function App() {
   const location = useLocation()
+  useGoalReminders()
   const sub = depth(location.pathname) > 1
   // im Trainingsmodus: ganzer Bildschirm, keine Navigation
   const focus = location.pathname.startsWith('/training/')

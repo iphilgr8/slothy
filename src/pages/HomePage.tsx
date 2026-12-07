@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
 import { useHistoryStore } from '../store/history'
 import { useWorkoutStore } from '../store/workouts'
 import { useExercises } from '../store/exercises'
+import { useGoalStore } from '../store/goal'
+import { goalComment } from '../lib/goal'
 import { greeting, overview, slothyComment } from '../lib/stats'
 import { resolveItems, workoutSummary } from '../lib/workout'
 import { unlockAudio } from '../lib/sound'
@@ -12,6 +14,9 @@ import Slothy from '../components/Slothy'
 import LevelCard from '../components/LevelCard'
 import IconButton from '../components/ui/IconButton'
 import { FlameIcon, PlayIcon } from '../components/icons'
+import GoalCard, { GoalPrompt } from '../components/goal/GoalCard'
+import GoalSheet from '../components/goal/GoalSheet'
+import Toast from '../components/ui/Toast'
 
 /** Sprüche, wenn man Slothy antippt */
 const POKES = [
@@ -32,7 +37,15 @@ export default function HomePage() {
   const [poke, setPoke] = useState<number | null>(null)
   const controls = useAnimationControls()
 
-  const comment = poke === null ? slothyComment(o) : POKES[poke % POKES.length]
+  const goal = useGoalStore((s) => s.goal)
+  const goalWorkout = goal ? workouts.find((w) => w.id === goal.workoutId) : undefined
+  const goalItems = goalWorkout ? resolveItems(goalWorkout.items, exercises) : []
+  const [goalOpen, setGoalOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const hideToast = useCallback(() => setToast(null), [])
+
+  const comment =
+    poke !== null ? POKES[poke % POKES.length] : ((goal && goalWorkout && goalComment(goal, goalWorkout, sessions)) ?? slothyComment(o))
 
   // Vorschlag: zuletzt gemachtes Training, sonst das erste
   const lastId = sessions.at(-1)?.workoutId
@@ -97,7 +110,20 @@ export default function HomePage() {
 
       <LevelCard level={o.level} inLevel={o.inLevel} points={o.points} />
 
-      {suggestion && suggestionItems.length > 0 && (
+      {goal && goalWorkout ? (
+        <GoalCard
+          goal={goal}
+          workout={goalWorkout}
+          items={goalItems}
+          sessions={sessions}
+          onStart={() => start(goalWorkout.id)}
+          onEdit={() => setGoalOpen(true)}
+        />
+      ) : (
+        <GoalPrompt onSet={() => setGoalOpen(true)} />
+      )}
+
+      {!goalWorkout && suggestion && suggestionItems.length > 0 && (
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -123,6 +149,9 @@ export default function HomePage() {
       <button onClick={() => navigate('/trainings')} className="mt-3 block w-full text-center text-sm font-bold text-forest underline-offset-4 hover:underline">
         Alle Trainings ansehen
       </button>
+
+      <GoalSheet open={goalOpen} onClose={() => setGoalOpen(false)} onSaved={setToast} />
+      <AnimatePresence>{toast && <Toast key={toast} message={toast} onClose={hideToast} duration={3000} />}</AnimatePresence>
     </div>
   )
 }
