@@ -114,6 +114,8 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - Daten sichern/laden auf `/fortschritt` (`src/lib/backup.ts`, `components/BackupCard.tsx`): JSON-Datei mit Übungen, Trainings und Verlauf; Laden ersetzt alles nach Rückfrage
 
 - Training aus Video (`components/workouts/ImportSheet.tsx`, Button „Aus Video-Liste anlegen“ auf `/trainings`): a) Video-Link + eigener Gemini-Schlüssel des Nutzers (`src/lib/gemini.ts`, Schlüssel nur lokal in `src/store/settings.ts`, nicht im Backup), b) ohne KI: Kapitel/Liste einfügen (`src/lib/importList.ts`, erkennt Zeitstempel, „45 s“, „12x“, Pausen, Runden, ordnet vorhandenen Übungen zu inkl. englischer Namen). PWA-Teilen-Ziel: aus der YouTube-App „Teilen → Slothy“ öffnet den Import
+- Video-Ausschnitte je Übung: `Exercise.video` {id, start, end} (YouTube, nur Verweis), abspielbar per `components/exercises/VideoClip.tsx` (youtube-nocookie, lädt erst beim Antippen) in Übungs-Detail, Training-Editor und Übungsauswahl. KI-Import setzt start/end automatisch. Echte Standbilder aus dem Video gehen nicht (bräuchte Server + Video-Download)
+- Lesbarkeit: Übungsnamen werden nicht mehr abgeschnitten; im Training-Editor Namen antippen = Anleitung + Video aufklappen, in der Übungsauswahl (i)-Knopf; im Trainingsmodus Anleitung antippen = ganzer Text
 
 **Als Nächstes**
 - Umzug von Netlify zu Cloudflare (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet), entschieden am 07.12.2026: Cloudflare Workers mit statischen Dateien, Einstellungen in `wrangler.jsonc` (SPA-Weiterleitung). Nutzer legt Cloudflare-Konto an und verbindet das GitHub-Repo; danach Daten per Sicherung von der alten auf die neue Adresse holen, App neu installieren, alte Netlify-Adresse weiterleiten

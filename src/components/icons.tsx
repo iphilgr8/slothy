@@ -83,6 +83,12 @@ export const PasteIcon = ({ size, ...p }: P) => (
 export const ListIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M9 6.5h11M9 12h11M9 17.5h11" /><circle cx="4.5" cy="6.5" r="1" fill="currentColor" /><circle cx="4.5" cy="12" r="1" fill="currentColor" /><circle cx="4.5" cy="17.5" r="1" fill="currentColor" /></svg>
 )
+export const VideoIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="3" y="5.5" width="18" height="13" rx="4" /><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" /></svg>
+)
+export const InfoIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5" /><circle cx="12" cy="7.8" r="0.6" fill="currentColor" /></svg>
+)
 export const SparkleIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" /><path d="M19 3.5v3M17.5 5h3" /></svg>
 )

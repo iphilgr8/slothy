@@ -8,6 +8,7 @@ import { AI_PROMPT, collapseRounds, guessCategory, matchExercise, normalize, par
 import { formatDuration, makeId } from '../../lib/format'
 import { AiError, findYouTubeUrl, readVideoWithGemini } from '../../lib/gemini'
 import { useSettingsStore } from '../../store/settings'
+import { parseYouTube } from '../../lib/youtube'
 import Segmented from '../ui/Segmented'
 import { haptic } from '../../lib/motion'
 import Sheet from '../ui/Sheet'
@@ -20,7 +21,7 @@ import TextField from '../ui/TextField'
 import ExerciseAvatar from '../exercises/ExerciseAvatar'
 import { CheckIcon, ClockIcon, CloseIcon, ListIcon, PasteIcon, RepeatIcon, SparkleIcon } from '../icons'
 
-type Row = { key: string; name: string; measure?: Measure; amount?: number; category: Category; instructions?: string }
+type Row = { key: string; name: string; measure?: Measure; amount?: number; category: Category; instructions?: string; start?: number; end?: number }
 
 type Props = {
   open: boolean
@@ -44,6 +45,8 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
   const [rest, setRest] = useState(15)
   const [rounds, setRounds] = useState(1)
   const [hint, setHint] = useState('')
+  /** Video, aus dem die KI gelesen hat (für die Video-Stelle je Übung) */
+  const [videoId, setVideoId] = useState<string | null>(null)
   const [mode, setMode] = useState<Mode>('ai')
   const [link, setLink] = useState('')
   const [busy, setBusy] = useState(false)
@@ -98,6 +101,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
   }
 
   const analyse = () => {
+    setVideoId(null)
     const parsed = parseList(text)
     const { items, rounds: repeated } = collapseRounds(parsed.items)
     if (items.length === 0) {
@@ -120,6 +124,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
     abort.current = new AbortController()
     try {
       const result = await readVideoWithGemini(url, geminiKey, abort.current.signal)
+      setVideoId(parseYouTube(url)?.id ?? null)
       setRows(result.exercises.map((e, i) => ({ key: `${i}`, ...e, category: guessCategory(e.name) })))
       setRounds(result.rounds)
       setRest(result.rest)
@@ -198,6 +203,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
             duration: measure === 'time' ? (r.amount ?? 30) : 30,
             reps: measure === 'reps' ? (r.amount ?? 10) : undefined,
             instructions: r.instructions ?? '',
+            ...(videoId ? { video: { id: videoId, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.end ? { end: r.end } : {}) } } : {}),
             custom: true,
           }
           created.set(normalize(r.name), ex)

@@ -5,7 +5,7 @@ import type { Measure } from '../data/types'
  * Der Aufruf geht direkt vom Handy zu Google – mit dem eigenen Schlüssel des Nutzers.
  */
 
-export type AiExercise = { name: string; measure: Measure; amount: number; instructions?: string }
+export type AiExercise = { name: string; measure: Measure; amount: number; instructions?: string; start?: number; end?: number }
 export type AiWorkout = { title: string; rounds: number; rest: number; exercises: AiExercise[] }
 
 const MODELS = ['gemini-3.8-flash', 'gemini-flash-latest']
@@ -19,6 +19,7 @@ Regeln:
 - "rest": typische Pause zwischen den Übungen in Sekunden (0, wenn keine).
 - "name": gängiger deutscher Name, wenn es einen gibt (z. B. „Unterarmstütz“ statt „Plank“ nur wenn üblich), sonst der Name aus dem Video. Kurz halten.
 - "instructions": 2–3 kurze Sätze auf Deutsch, wie die Übung geht.
+- "start" und "end": Sekunden im Video, in denen genau diese Übung gezeigt wird (Beginn und Ende des Abschnitts).
 - "title": kurzer deutscher Name für das Training.`
 
 const SCHEMA = {
@@ -36,6 +37,8 @@ const SCHEMA = {
           measure: { type: 'STRING', enum: ['time', 'reps'] },
           amount: { type: 'INTEGER' },
           instructions: { type: 'STRING' },
+          start: { type: 'INTEGER' },
+          end: { type: 'INTEGER' },
         },
         required: ['name', 'measure', 'amount'],
       },
@@ -100,6 +103,8 @@ function sanitize(raw: unknown): AiWorkout {
         measure,
         amount: measure === 'time' ? Math.min(600, Math.max(5, Math.round(amount / 5) * 5 || 30)) : Math.min(100, Math.max(1, amount || 10)),
         instructions: typeof e.instructions === 'string' ? e.instructions.trim().slice(0, 400) : undefined,
+        start: Number.isFinite(Number(e.start)) && Number(e.start) >= 0 ? Math.round(Number(e.start)) : undefined,
+        end: Number(e.end) > Number(e.start ?? 0) ? Math.round(Number(e.end)) : undefined,
       }
     })
   if (!exercises.length) throw new AiError('Die KI hat in dem Video keine Übungen gefunden.')

@@ -56,6 +56,7 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
       instructions: instructions.trim(),
       icon: look.kind === 'icon' ? look.icon : undefined,
       image: look.kind === 'image' ? look.image : undefined,
+      video: initial?.video,
       custom: initial?.custom ?? !initial?.id,
     })
   }

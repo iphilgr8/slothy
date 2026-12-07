@@ -204,7 +204,7 @@ export default function TrainingPage() {
           )}
 
           {step.kind === 'work' && shown.exercise.instructions && (
-            <p className="mt-6 line-clamp-3 max-w-sm text-sm leading-relaxed text-bark">{shown.exercise.instructions}</p>
+            <InstructionText text={shown.exercise.instructions} />
           )}
         </motion.div>
       </AnimatePresence>
@@ -339,5 +339,15 @@ function Finished({ workoutName, count, seconds, levelBefore, levelAfter, points
         <Button fullWidth size="lg" onClick={onDone}>Zu Slothy</Button>
       </motion.div>
     </div>
+  )
+}
+
+/** Anleitung: erst 3 Zeilen, antippen zeigt alles */
+function InstructionText({ text }: { text: string }) {
+  const [full, setFull] = useState(false)
+  return (
+    <button type="button" onClick={() => setFull(!full)} className="mt-6 max-w-sm text-sm leading-relaxed text-bark">
+      <span className={full ? '' : 'line-clamp-3'}>{text}</span>
+    </button>
   )
 }
