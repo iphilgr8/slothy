@@ -100,7 +100,7 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 **Fertig**
 - Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
 - Slothy-Maskottchen Level 1–5 als SVG
-- 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
+- 1. Übungsbibliothek: 43 Übungen mit Icons (davon 11 Pilates aus einem YouTube-Video, Training `w-pilates`, wird per Store-Migration v2 bei bestehenden Nutzern ergänzt), Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
 - 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
 - 3. Trainingsmodus `/training/:id` (`src/pages/TrainingPage.tsx`, ohne Navigation): 5 s Bereit machen, Countdown-Ring, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Wdh.-Übungen mit „Fertig“, Töne per Web Audio (`src/lib/sound.ts`) + Vibration, Wake Lock (`src/hooks/useWakeLock.ts`), Beenden mit Rückfrage, Erfolgs-Screen mit Slothy, Konfetti und Level-Fortschritt
 - Erledigte Trainings werden gespeichert (`src/store/history.ts`); Punkte-/Level-Berechnung nach den Regeln oben in `src/lib/level.ts`

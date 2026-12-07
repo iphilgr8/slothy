@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { DEFAULT_WORKOUTS } from '../data/workouts'
+import { DEFAULT_WORKOUTS, PILATES_WORKOUT } from '../data/workouts'
 import type { Workout } from '../data/types'
 
 type WorkoutState = {
@@ -27,6 +27,17 @@ export const useWorkoutStore = create<WorkoutState>()(
           return { workouts: list }
         }),
     }),
-    { name: 'slothy-workouts', version: 1 },
+    {
+      name: 'slothy-workouts',
+      version: 2,
+      // neue mitgelieferte Trainings bei bestehenden Nutzern ergänzen
+      migrate: (persisted, version) => {
+        const state = persisted as Pick<WorkoutState, 'workouts'>
+        if (version < 2 && !state.workouts.some((w) => w.id === PILATES_WORKOUT.id)) {
+          state.workouts = [...state.workouts, PILATES_WORKOUT]
+        }
+        return state as WorkoutState
+      },
+    },
   ),
 )
