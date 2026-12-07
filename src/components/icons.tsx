@@ -77,3 +77,12 @@ export const GripIcon = ({ size, ...p }: P) => (
 export const TrophyIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.9" /><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9" /><path d="M12 13v4" /><path d="M8.5 20h7" /></svg>
 )
+export const TargetIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></svg>
+)
+export const BellIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" /><path d="M10 21h4" /></svg>
+)
+export const CalendarIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="4" y="5.5" width="16" height="14.5" rx="3" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
+)
