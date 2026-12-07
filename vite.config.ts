@@ -26,6 +26,12 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#FBF6EC',
         theme_color: '#2F6B4F',
+        // Slothy erscheint im „Teilen“-Menü von Android (z. B. in der YouTube-App)
+        share_target: {
+          action: '/trainings',
+          method: 'GET',
+          params: { title: 'title', text: 'text', url: 'url' },
+        },
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
