@@ -68,7 +68,7 @@ const tabs: Tab[] = [
 export default function BottomNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 pb-[env(safe-area-inset-bottom)]">
-      <div className="mb-3 flex max-w-md justify-around rounded-3xl landscape:mb-2 landscape:max-w-sm landscape:py-1 bg-white/95 px-2 py-2 shadow-soft ring-1 ring-sand backdrop-blur mx-3 sm:mx-auto">
+      <div className="mb-3 flex max-w-md justify-around rounded-3xl landscape:mb-2 landscape:max-w-sm landscape:py-1 bg-card/95 px-2 py-2 shadow-soft ring-1 ring-sand backdrop-blur mx-3 sm:mx-auto">
         {tabs.map((tab) => (
           <NavLink
             key={tab.to}

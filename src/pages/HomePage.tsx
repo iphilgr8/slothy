@@ -71,7 +71,7 @@ export default function HomePage() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ ...spring.bouncy, delay: 0.2 }}
-          className={`flex items-center gap-1 rounded-full px-3 py-1.5 font-extrabold shadow-soft ${o.streak > 0 ? 'bg-coral text-white' : 'bg-white text-bark'}`}
+          className={`flex items-center gap-1 rounded-full px-3 py-1.5 font-extrabold shadow-soft ${o.streak > 0 ? 'bg-coral text-white' : 'bg-card text-bark'}`}
           title="Tage in Folge mit Training"
         >
           <FlameIcon size={18} />
@@ -89,10 +89,10 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.95, transition: { duration: 0.12 } }}
             transition={spring.bouncy}
-            className="relative max-w-xs rounded-3xl bg-white px-5 py-3 text-center font-bold text-ink shadow-soft"
+            className="relative max-w-xs rounded-3xl bg-card px-5 py-3 text-center font-bold text-ink shadow-soft"
           >
             {comment}
-            <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-white" />
+            <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-card" />
           </motion.div>
         </AnimatePresence>
         <motion.button

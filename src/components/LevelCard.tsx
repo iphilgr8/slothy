@@ -7,7 +7,7 @@ type Props = { level: number; inLevel: number; points: number }
 export default function LevelCard({ level, inLevel, points }: Props) {
   const max = level >= 5
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-soft">
+    <div className="rounded-3xl bg-card p-5 shadow-soft">
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <p className="font-extrabold text-ink">
           Level {level}: <span className="text-forest">{SLOTHY_LEVELS[level - 1].name}</span>

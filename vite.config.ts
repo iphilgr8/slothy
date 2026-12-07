@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  define: {
+    // Datum des Builds, angezeigt neben der Versionsnummer (src/version.ts)
+    __BUILD_DATE__: JSON.stringify(new Date().toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' })),
+  },
   plugins: [
     react(),
     tailwindcss(),

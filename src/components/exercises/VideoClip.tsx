@@ -15,7 +15,7 @@ export default function VideoClip({ video, className = '' }: Props) {
 
   return (
     <div className={className}>
-      <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-ink shadow-soft">
+      <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-night shadow-soft">
         {playing ? (
           <iframe
             src={embedUrl(video)}
@@ -31,7 +31,7 @@ export default function VideoClip({ video, className = '' }: Props) {
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-coral shadow-pop">
                 <PlayIcon size={26} />
               </span>
-              <span className="rounded-full bg-ink/60 px-3 py-1 text-xs font-extrabold">
+              <span className="rounded-full bg-night/60 px-3 py-1 text-xs font-extrabold">
                 {offline ? 'Nur online' : `Ausschnitt ${formatTime(video.start)}${video.end ? `–${formatTime(video.end)}` : ''}`}
               </span>
             </span>

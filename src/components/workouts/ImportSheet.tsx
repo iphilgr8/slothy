@@ -137,7 +137,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
   }
 
   const keyForm = (
-    <div className="rounded-3xl bg-white p-4 text-sm text-bark shadow-soft">
+    <div className="rounded-3xl bg-card p-4 text-sm text-bark shadow-soft">
       <p className="font-extrabold text-ink">Dein Gemini-Schlüssel</p>
       <p className="mt-1">
         Die KI von Google schaut sich das Video an. Dafür brauchst du einen eigenen, kostenlosen Schlüssel. Er bleibt nur auf diesem Handy, Kosten entstehen nur bei dir (das Gratis-Kontingent reicht meist).
@@ -292,7 +292,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
                 </Button>
               </div>
               {hint && <p className="rounded-2xl bg-sunny-soft p-3 text-sm text-bark-dark">{hint}</p>}
-              <div className="rounded-3xl bg-white p-4 text-sm text-bark shadow-soft">
+              <div className="rounded-3xl bg-card p-4 text-sm text-bark shadow-soft">
                 <p className="font-extrabold text-ink">Video ohne Kapitel?</p>
                 <p className="mt-1">Lass dir die Liste von einer KI-App (z. B. Claude oder Gemini) schreiben: Vorlage kopieren, Video-Link anhängen, Antwort hier einfügen.</p>
                 <Button type="button" variant="ghost" size="sm" className="mt-2 -ml-3" onClick={copyPrompt}>
@@ -313,7 +313,7 @@ export default function ImportSheet({ open, onClose, shared }: Props) {
               const ex = matches[i]
               const measure = r.measure ?? ex?.measure ?? 'time'
               return (
-                <li key={r.key} className="rounded-3xl bg-white p-3 shadow-soft">
+                <li key={r.key} className="rounded-3xl bg-card p-3 shadow-soft">
                   <div className="flex items-center gap-3">
                     <ExerciseAvatar exercise={ex ?? { name: r.name, category: r.category }} size={44} />
                     <input

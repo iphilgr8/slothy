@@ -20,7 +20,7 @@ import IconButton from '../components/ui/IconButton'
 import Sheet from '../components/ui/Sheet'
 import ExerciseAvatar from '../components/exercises/ExerciseAvatar'
 import ExercisePicker from '../components/workouts/ExercisePicker'
-import { BackIcon, CheckIcon, CloseIcon, GripIcon, InfoIcon, PlusIcon } from '../components/icons'
+import { BackIcon, CheckIcon, CloseIcon, GripIcon, InfoIcon, PlusIcon, SidesIcon } from '../components/icons'
 import VideoClip from '../components/exercises/VideoClip'
 
 const emptyWorkout = (): Workout => ({ id: makeId('w'), name: '', items: [], rest: 15, rounds: 1 })
@@ -196,7 +196,7 @@ function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
           opacity: listDragging && !isDragging ? 0.85 : 1,
         }}
         transition={spring.bouncy}
-        className="rounded-3xl bg-white p-2 pr-3"
+        className="rounded-3xl bg-card p-2 pr-3"
       >
        <div className="flex items-center gap-2">
         <button
@@ -241,6 +241,11 @@ function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
               <span className="ml-0.5 text-xs font-bold text-bark">{reps ? 'Wdh.' : 's'}</span>
             </span>
             <button className={small} onClick={() => onAmount(Math.min(max, item.amount + step))} disabled={item.amount >= max} aria-label="mehr">+</button>
+            {item.exercise.sides && (
+              <span className="ml-1 flex items-center gap-0.5 text-xs font-bold text-bark" title="wird links und rechts gemacht">
+                <SidesIcon size={16} /> je Seite
+              </span>
+            )}
           </div>
         </div>
         <button
