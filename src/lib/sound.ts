@@ -36,7 +36,16 @@ const vibrate = (pattern: number | number[]) => {
 
 export const sounds = {
   /** die letzten 3 Sekunden */
-  tick: () => tone(880, 0, 0.12, 0.12),
+  tick: () => {
+    tone(880, 0, 0.12, 0.12)
+    vibrate(40)
+  },
+  /** Seite wechseln */
+  switchSide: () => {
+    tone(587, 0, 0.16)
+    tone(587, 0.2, 0.16)
+    vibrate([40, 60, 40, 60, 40])
+  },
   /** Übung beginnt */
   go: () => {
     tone(660, 0, 0.18)

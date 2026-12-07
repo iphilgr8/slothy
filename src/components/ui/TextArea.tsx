@@ -10,7 +10,7 @@ export default function TextArea({ label, id, className = '', ...rest }: Props) 
       <textarea
         id={inputId}
         rows={4}
-        className="w-full resize-none rounded-2xl bg-white px-4 py-3 text-base text-ink ring-2 ring-sand outline-none transition placeholder:text-bark/60 focus:ring-forest"
+        className="w-full resize-none rounded-2xl bg-card px-4 py-3 text-base text-ink ring-2 ring-sand outline-none transition placeholder:text-bark/60 focus:ring-forest"
         {...rest}
       />
     </label>

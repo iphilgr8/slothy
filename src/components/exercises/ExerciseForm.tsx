@@ -10,7 +10,8 @@ import Segmented from '../ui/Segmented'
 import Stepper from '../ui/Stepper'
 import TextArea from '../ui/TextArea'
 import TextField from '../ui/TextField'
-import { CameraIcon, ClockIcon, NoneIcon, RepeatIcon } from '../icons'
+import { CameraIcon, ClockIcon, NoneIcon, RepeatIcon, SidesIcon } from '../icons'
+import Switch from '../ui/Switch'
 
 type Props = { initial?: Partial<Exercise>; onSave: (e: Exercise) => void; onCancel: () => void }
 
@@ -28,6 +29,7 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
   const [measure, setMeasure] = useState<Measure>(initial?.measure ?? 'time')
   const [duration, setDuration] = useState(initial?.duration ?? 45)
   const [reps, setReps] = useState(initial?.reps ?? 12)
+  const [sides, setSides] = useState(initial?.sides ?? false)
   const [instructions, setInstructions] = useState(initial?.instructions ?? '')
   const [look, setLook] = useState<Look>(() => initialLook(initial))
   const [imageError, setImageError] = useState(false)
@@ -53,6 +55,7 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
       measure,
       duration,
       reps,
+      sides: sides || undefined,
       instructions: instructions.trim(),
       icon: look.kind === 'icon' ? look.icon : undefined,
       image: look.kind === 'image' ? look.image : undefined,
@@ -95,6 +98,14 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
         ) : (
           <Stepper label="Wiederholungen" value={reps} onChange={setReps} min={1} max={100} unit="×" />
         )}
+        <div className="flex items-center gap-3 rounded-3xl bg-card p-3 pl-4 ring-2 ring-sand">
+          <SidesIcon size={22} className="shrink-0 text-forest" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold text-ink">Links und rechts</p>
+            <p className="text-xs text-bark">Im Training erst links, dann Seitenwechsel, dann rechts. {measure === 'reps' ? 'Wiederholungen' : 'Dauer'} gilt je Seite.</p>
+          </div>
+          <Switch checked={sides} onChange={setSides} label="Links und rechts" />
+        </div>
       </div>
 
       <TextArea label="Anleitung" value={instructions} onChange={(e) => setInstructions(e.target.value)} placeholder="Kurz beschreiben, wie die Übung geht." />
@@ -102,7 +113,7 @@ export default function ExerciseForm({ initial, onSave, onCancel }: Props) {
       <div>
         <span className="mb-1.5 block text-sm font-bold">Bild</span>
         <div className="grid grid-cols-6 gap-2">
-          <button type="button" onClick={() => setLook({ kind: 'none' })} className={`${tile(look.kind === 'none')} bg-white text-bark ring-2 ring-sand`} aria-label="Kein Bild">
+          <button type="button" onClick={() => setLook({ kind: 'none' })} className={`${tile(look.kind === 'none')} bg-card text-bark ring-2 ring-sand`} aria-label="Kein Bild">
             <NoneIcon size={22} />
           </button>
           <button

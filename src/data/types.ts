@@ -24,6 +24,8 @@ export type Exercise = {
   duration: number
   /** Anzahl Wiederholungen (bei measure 'reps') */
   reps?: number
+  /** true = wird nacheinander links und rechts gemacht; Dauer/Wiederholungen gelten je Seite */
+  sides?: boolean
   /** kurze Anleitung, 2–3 Sätze */
   instructions: string
   /** Schlüssel des Icons aus EXERCISE_POSES; leer = kein Icon */

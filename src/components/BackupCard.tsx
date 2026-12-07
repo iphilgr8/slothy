@@ -36,7 +36,7 @@ export default function BackupCard() {
   return (
     <section className="mt-8">
       <h2 className="mb-3 text-xs font-extrabold tracking-widest text-bark uppercase">Daten sichern</h2>
-      <div className="rounded-3xl bg-white p-4 shadow-soft">
+      <div className="rounded-3xl bg-card p-4 shadow-soft">
         <p className="text-sm text-bark">
           Deine Daten liegen nur auf diesem Handy. Mit einer Sicherung nimmst du Verlauf, Trainings und eigene Übungen mit – auf ein neues Handy oder eine neue Adresse.
         </p>

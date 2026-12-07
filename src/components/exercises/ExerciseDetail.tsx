@@ -23,7 +23,7 @@ export default function ExerciseDetail({ exercise, onEdit, onDelete }: Props) {
           </span>
         </div>
       </div>
-      {exercise.instructions && <p className="mt-5 rounded-3xl bg-white p-5 leading-relaxed shadow-soft">{exercise.instructions}</p>}
+      {exercise.instructions && <p className="mt-5 rounded-3xl bg-card p-5 leading-relaxed shadow-soft">{exercise.instructions}</p>}
       {exercise.video && <VideoClip video={exercise.video} className="mt-5" />}
 
       <div className="mt-5 flex gap-3">

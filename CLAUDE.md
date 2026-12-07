@@ -82,7 +82,8 @@ verspannt bis aufrecht und topfit.
 - `npm run icons` – PNG-App-Icons aus `public/icon.svg` neu erzeugen (nach Änderung am Icon)
 - `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
-- Online (Netlify, baut automatisch bei jedem Push auf `main`): https://slothy-k0ly.netlify.app
+- Online (Cloudflare Workers, baut automatisch bei jedem Merge in `main`): https://slothy.slothy.workers.dev
+- Versionsnummer: `APP_VERSION` in `src/version.ts` bei JEDER Veröffentlichung in `main` um 1 erhöhen und dem Nutzer nennen („Version 16 ist online“); sichtbar auf `/fortschritt` unter Einstellungen
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
 - Daten: Typen + mitgelieferte Übungen in `src/data/`, lokaler Speicher (zustand + persist/localStorage) in `src/store/`; IDs mitgelieferter Übungen nie ändern
 - Übungs-Icons: Figuren-Posen in `src/components/ExerciseIcon.tsx` (64×64, Slothy-Farben)
@@ -94,7 +95,7 @@ verspannt bis aufrecht und topfit.
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
 - Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
 
-## Aktueller Stand (zuletzt aktualisiert: 07.12.2026)
+## Aktueller Stand (zuletzt aktualisiert: 07.12.2026, Version 15)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
@@ -118,8 +119,9 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - Lesbarkeit: Übungsnamen werden nicht mehr abgeschnitten; im Training-Editor Namen antippen = Anleitung + Video aufklappen, in der Übungsauswahl (i)-Knopf; im Trainingsmodus Anleitung antippen = ganzer Text
 - Trainingsziel (`src/store/goal.ts`, `src/lib/goal.ts`, `components/goal/`): auf der Startseite ein Training als Ziel wählen, dazu Wochentage + Uhrzeit; Karte „Mein Ziel“ mit Wochenfortschritt und Start-Knopf, Slothy kommentiert das Ziel. Erinnerung ohne Server: Benachrichtigung über den Service Worker (`public/reminder-sw.js`, per Periodic Background Sync – Zeitpunkt bestimmt Android, nur installierte App) und Link „In Google Kalender eintragen“ (wiederkehrender Termin, minutengenau). Ziel ist in der Sicherung enthalten.
 
+- Version 15 (Verbesserungen V1–V9): Übung neu starten (Knopf links neben Pause), Links/Rechts-Übungen (`Exercise.sides`, Dauer/Wdh. je Seite, im Training links → 5 s Seitenwechsel → rechts, `src/lib/session.ts`), Slothy als eingebettetes SVG mit einzeln animierten Teilen (Klassen `sl-head`, `sl-eyes`, `sl-arm-l/-r`, `sl-body`, `sl-happy`/`sl-sad`/`sl-stress` in den SVGs, Bewegungen in `index.css`; `mood` normal/happy/cheer), Jubel nach jeder Übung und auf dem Erfolgs-Screen (immer fröhlich, auch Level 1), Plus-Button per Portal (hüpfte beim Seitenwechsel), Sprachansage (`src/lib/speech.ts`, an/aus im Training und in den Einstellungen), Pause +10 s und Vorschau der nächsten Übung, Vibration in den letzten 3 s, Dunkelmodus Hell/Auto/Dunkel (`src/lib/theme.ts`, Farben unter `html.dark` in `index.css`; Flächen heißen `bg-card` statt `bg-white`)
+
 **Als Nächstes**
-- Umzug von Netlify zu Cloudflare (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet), entschieden am 07.12.2026: Cloudflare Workers mit statischen Dateien, Einstellungen in `wrangler.jsonc` (SPA-Weiterleitung). Nutzer legt Cloudflare-Konto an und verbindet das GitHub-Repo; danach Daten per Sicherung von der alten auf die neue Adresse holen, App neu installieren, alte Netlify-Adresse weiterleiten
 - danach Feedback vom Handy einarbeiten; später Version 2 (Push-Erinnerungen)
 
 **Offen**

@@ -101,3 +101,26 @@ export const BellIcon = ({ size, ...p }: P) => (
 export const CalendarIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><rect x="4" y="5.5" width="16" height="14.5" rx="3" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
 )
+/** Übung von vorn beginnen: Pfeil gegen den Uhrzeigersinn */
+export const RestartIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4 4.5v4h4" /></svg>
+)
+export const SpeakerIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+)
+export const SpeakerOffIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+)
+/** Links/Rechts: zwei Pfeile auseinander */
+export const SidesIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 5v14" /><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5" /></svg>
+)
+export const SunIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+)
+export const MoonIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" /></svg>
+)
+export const AutoIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+)

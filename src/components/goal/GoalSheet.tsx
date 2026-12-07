@@ -73,9 +73,9 @@ export default function GoalSheet({ open, onClose, onSaved }: Props) {
               role="radio"
               aria-checked={on}
               onClick={() => set({ workoutId: w.id })}
-              className={`press-soft flex w-full items-center gap-3 rounded-2xl p-3 text-left transition ${on ? 'bg-forest text-white shadow-soft' : 'bg-white text-ink ring-2 ring-sand'}`}
+              className={`press-soft flex w-full items-center gap-3 rounded-2xl p-3 text-left transition ${on ? 'bg-forest text-white shadow-soft' : 'bg-card text-ink ring-2 ring-sand'}`}
             >
-              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${on ? 'bg-white text-forest' : 'bg-sand text-transparent'}`}>
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${on ? 'bg-card text-forest' : 'bg-sand text-transparent'}`}>
                 <CheckIcon size={16} />
               </span>
               <span className="min-w-0 flex-1">
@@ -98,7 +98,7 @@ export default function GoalSheet({ open, onClose, onSaved }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => toggleDay(i)}
-              className={`press h-11 w-11 rounded-full text-sm font-extrabold transition ${on ? 'bg-forest text-white shadow-pop' : 'bg-white text-bark-dark ring-2 ring-sand'}`}
+              className={`press h-11 w-11 rounded-full text-sm font-extrabold transition ${on ? 'bg-forest text-white shadow-pop' : 'bg-card text-bark-dark ring-2 ring-sand'}`}
             >
               {d}
             </button>
@@ -108,7 +108,7 @@ export default function GoalSheet({ open, onClose, onSaved }: Props) {
       <p className="mt-2 text-xs text-bark">{draft.days.length === 0 ? 'Wähle mindestens einen Tag.' : `${draft.days.length}× pro Woche`}</p>
 
       <h3 className="mt-6 mb-2 text-xs font-extrabold tracking-widest text-bark uppercase">Erinnerung</h3>
-      <div className="space-y-3 rounded-3xl bg-white p-4 shadow-soft">
+      <div className="space-y-3 rounded-3xl bg-card p-4 shadow-soft">
         <label className="flex items-center justify-between gap-3">
           <span className="font-bold text-ink">Uhrzeit</span>
           <input

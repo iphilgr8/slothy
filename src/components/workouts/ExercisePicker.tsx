@@ -32,7 +32,7 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Übung suchen …"
-          className="h-12 w-full rounded-full bg-white pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
+          className="h-12 w-full rounded-full bg-card pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
         />
       </div>
       <div className="-mx-5 mb-4 flex gap-2 no-scrollbar overflow-x-auto px-5 py-1">
@@ -50,7 +50,7 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
           return (
             <div
               key={e.id}
-              className={`rounded-2xl ${n >= 0 ? 'bg-forest-soft ring-2 ring-forest' : 'bg-white'}`}
+              className={`rounded-2xl ${n >= 0 ? 'bg-forest-soft ring-2 ring-forest' : 'bg-card'}`}
             >
               <div className="flex items-center gap-1 pr-2">
                 <button onClick={() => toggle(e.id)} className="flex min-w-0 flex-1 items-center gap-3 p-2 text-left press-soft">

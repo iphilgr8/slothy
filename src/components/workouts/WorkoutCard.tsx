@@ -10,7 +10,7 @@ type Props = { workout: Workout; items: ResolvedItem[]; onOpen: () => void; onSt
 export default function WorkoutCard({ workout, items, onOpen, onStart }: Props) {
   const preview = items.slice(0, 5)
   return (
-    <div className="flex items-center gap-3 rounded-3xl bg-white p-4 shadow-soft">
+    <div className="flex items-center gap-3 rounded-3xl bg-card p-4 shadow-soft">
       <button onClick={onOpen} className="min-w-0 flex-1 text-left press-soft">
         <p className="truncate text-lg font-extrabold text-ink">{workout.name}</p>
         <p className="text-sm text-bark">{workoutSummary(workout, items)}</p>

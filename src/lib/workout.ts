@@ -1,5 +1,8 @@
 import type { Exercise, Workout, WorkoutItem } from '../data/types'
 
+/** kurze Pause zum Seitenwechsel bei Übungen für links und rechts */
+export const SWITCH_SECONDS = 5
+
 export type ResolvedItem = WorkoutItem & { exercise: Exercise; amount: number }
 
 /** Verknüpft die Einträge eines Plans mit den Übungen. Gelöschte Übungen fallen heraus. */
@@ -17,7 +20,10 @@ export const defaultAmount = (e: Exercise) => (e.measure === 'reps' ? (e.reps ??
 /** grobe Schätzung: Wiederholung ≈ 3 s */
 export function estimateSeconds(items: ResolvedItem[], rest: number, rounds: number): number {
   if (items.length === 0) return 0
-  const work = items.reduce((sum, it) => sum + (it.exercise.measure === 'reps' ? it.amount * 3 : it.amount), 0)
+  const work = items.reduce(
+    (sum, it) => sum + (it.exercise.measure === 'reps' ? it.amount * 3 : it.amount) * (it.exercise.sides ? 2 : 1) + (it.exercise.sides ? SWITCH_SECONDS : 0),
+    0,
+  )
   const pauses = items.length * rounds - 1
   return work * rounds + Math.max(0, pauses) * rest
 }
