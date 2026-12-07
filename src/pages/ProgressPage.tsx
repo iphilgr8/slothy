@@ -12,6 +12,7 @@ import Toast from '../components/ui/Toast'
 import SwipeToDelete from '../components/ui/SwipeToDelete'
 import AnimatedList from '../components/ui/AnimatedList'
 import Slothy from '../components/Slothy'
+import BackupCard from '../components/BackupCard'
 import { BackIcon, CheckIcon, ClockIcon, FlameIcon, TrophyIcon } from '../components/icons'
 
 const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
@@ -42,6 +43,7 @@ export default function ProgressPage() {
           <p className="mt-1 text-sm text-bark">Nach deinem ersten Training siehst du hier Serie, Kalender und Verlauf.</p>
           <Button className="mt-5" onClick={() => navigate('/trainings')}>Training aussuchen</Button>
         </div>
+        <BackupCard />
       </div>
     )
   }
@@ -89,6 +91,8 @@ export default function ProgressPage() {
       />
       {sessions.length > recent.length && <p className="mt-3 text-center text-xs text-bark">Die letzten {recent.length} von {sessions.length} Trainings</p>}
       <p className="mt-3 text-center text-xs text-bark">Versehentlich gespeichert? Eintrag nach links wischen.</p>
+
+      <BackupCard />
 
       <AnimatePresence>
         {deleted && (

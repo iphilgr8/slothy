@@ -94,7 +94,7 @@ verspannt bis aufrecht und topfit.
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
 - Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
 
-## Aktueller Stand (zuletzt aktualisiert: 06.12.2026)
+## Aktueller Stand (zuletzt aktualisiert: 07.12.2026)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
@@ -111,10 +111,12 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - 5./6. Startseite `/`: Tageszeit-Gruß, Serien-Anzeige, Slothy im aktuellen Level mit Sprechblase (Kommentare je nach Stand in `src/lib/stats.ts`, beim Antippen hüpft er und sagt etwas anderes), Level-Karte (`components/LevelCard.tsx`), Vorschlag zum Starten (zuletzt gemachtes Training)
 - Version 1 ist damit komplett. Die Design-Testseite `/design` ist nur noch per Adresse erreichbar.
 
+- Daten sichern/laden auf `/fortschritt` (`src/lib/backup.ts`, `components/BackupCard.tsx`): JSON-Datei mit Übungen, Trainings und Verlauf; Laden ersetzt alles nach Rückfrage
+
 **Als Nächstes**
-- Umzug von Netlify zu Cloudflare Pages (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet) – mit dem Nutzer Schritt für Schritt, er braucht dafür ein Cloudflare-Konto
+- Umzug von Netlify zu Cloudflare (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet), entschieden am 07.12.2026: Cloudflare Workers mit statischen Dateien, Einstellungen in `wrangler.jsonc` (SPA-Weiterleitung). Nutzer legt Cloudflare-Konto an und verbindet das GitHub-Repo; danach Daten per Sicherung von der alten auf die neue Adresse holen, App neu installieren, alte Netlify-Adresse weiterleiten
 - danach Feedback vom Handy einarbeiten; später Version 2 (Push-Erinnerungen)
 
 **Offen**
-- Ideen: Level-Up-Konfetti auch auf der Startseite, Erinnerung per lokaler Benachrichtigung, Daten-Export/-Import (Backup, da alles nur im Browser liegt)
+- Ideen: Level-Up-Konfetti auch auf der Startseite, Erinnerung per lokaler Benachrichtigung
 - Testen am PC: `npm run build`, dann `npx vite preview`; Klicktests mit playwright-core + Edge (nicht im Projekt installiert)
