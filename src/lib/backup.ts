@@ -1,6 +1,7 @@
 import { useExerciseStore } from '../store/exercises'
 import { useWorkoutStore } from '../store/workouts'
 import { useHistoryStore } from '../store/history'
+import { useGoalStore, type Goal } from '../store/goal'
 
 /**
  * Sicherung aller Slothy-Daten als JSON-Datei.
@@ -17,6 +18,8 @@ type Backup = {
   exercises: { custom: unknown[]; overrides: Record<string, unknown>; hidden: string[] }
   workouts: { workouts: unknown[] }
   history: { sessions: unknown[] }
+  /** Trainingsziel (seit Ziel-Funktion; ältere Sicherungen haben keins) */
+  goal?: Goal | null
 }
 
 export function createBackup(): Backup {
@@ -28,6 +31,7 @@ export function createBackup(): Backup {
     exercises: { custom: ex.custom, overrides: ex.overrides, hidden: ex.hidden },
     workouts: { workouts: useWorkoutStore.getState().workouts },
     history: { sessions: useHistoryStore.getState().sessions },
+    goal: useGoalStore.getState().goal,
   }
 }
 
@@ -81,4 +85,5 @@ export function restoreBackup(backup: Backup) {
   useExerciseStore.setState(backup.exercises as Partial<ReturnType<typeof useExerciseStore.getState>>)
   useWorkoutStore.setState(backup.workouts as Partial<ReturnType<typeof useWorkoutStore.getState>>)
   useHistoryStore.setState(backup.history as Partial<ReturnType<typeof useHistoryStore.getState>>)
+  if (backup.goal !== undefined) useGoalStore.setState({ goal: isObj(backup.goal) ? backup.goal : null })
 }
