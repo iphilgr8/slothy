@@ -14,7 +14,7 @@ verspannt bis aufrecht und topfit.
 - vite-plugin-pwa (auf dem Home-Bildschirm installierbar, offline nutzbar)
 - Daten: lokal im Browser (z. B. Zustand mit persist-Middleware oder IndexedDB)
 - Styling: Tailwind CSS
-- Veröffentlichung: GitHub-Repo, automatisch deployt über Netlify oder Vercel (HTTPS nötig für PWA)
+- Veröffentlichung: GitHub-Repo, automatisch deployt über Cloudflare Workers (HTTPS nötig für PWA)
 - Mobile-first, Zielgerät Android mit Chrome, Hochformat
 - Oberfläche auf Deutsch
 
@@ -82,7 +82,7 @@ verspannt bis aufrecht und topfit.
 - `npm run icons` – PNG-App-Icons aus `public/icon.svg` neu erzeugen (nach Änderung am Icon)
 - `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
-- Online (Netlify, baut automatisch bei jedem Push auf `main`): https://slothy-k0ly.netlify.app
+- Online (Cloudflare Workers, Einstellungen in `wrangler.jsonc`): https://slothy.slothy.workers.dev – baut automatisch bei jedem Push auf `main`, sobald GitHub im Cloudflare-Dashboard verbunden ist; sonst von Philipps PC mit `npx wrangler deploy` (dort angemeldet)
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
 - Daten: Typen + mitgelieferte Übungen in `src/data/`, lokaler Speicher (zustand + persist/localStorage) in `src/store/`; IDs mitgelieferter Übungen nie ändern
 - Übungs-Icons: Figuren-Posen in `src/components/ExerciseIcon.tsx` (64×64, Slothy-Farben)
@@ -92,13 +92,13 @@ verspannt bis aufrecht und topfit.
 - Selbstständig arbeiten, nur das Wichtigste fragen; Entscheidungen kurz in der Zusammenfassung nennen
 - Ich bin Einsteiger: wenn ich etwas tun muss, knapp aber genau sagen was (welches Fenster, welcher Befehl, was anklicken)
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
-- Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
+- Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Cloudflare-Link)
 
 ## Aktueller Stand (zuletzt aktualisiert: 07.12.2026)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
-- Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
+- Projektgerüst, Design-System (`/design`), PWA, Deploy auf Cloudflare Workers (07.12.2026 von Netlify umgezogen, Netlify war nur Demo und wird gelöscht)
 - Slothy-Maskottchen Level 1–5 als SVG
 - 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
 - 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
@@ -114,7 +114,7 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 - Daten sichern/laden auf `/fortschritt` (`src/lib/backup.ts`, `components/BackupCard.tsx`): JSON-Datei mit Übungen, Trainings und Verlauf; Laden ersetzt alles nach Rückfrage
 
 **Als Nächstes**
-- Umzug von Netlify zu Cloudflare (wegen „Powered by Netlify“-Badge, das Netlify im kostenlosen Tarif selbst einblendet), entschieden am 07.12.2026: Cloudflare Workers mit statischen Dateien, Einstellungen in `wrangler.jsonc` (SPA-Weiterleitung). Nutzer legt Cloudflare-Konto an und verbindet das GitHub-Repo; danach Daten per Sicherung von der alten auf die neue Adresse holen, App neu installieren, alte Netlify-Adresse weiterleiten
+- GitHub-Repo im Cloudflare-Dashboard verbinden (Workers & Pages → slothy → Settings → Build → Connect), falls noch nicht geschehen
 - danach Feedback vom Handy einarbeiten; später Version 2 (Push-Erinnerungen)
 
 **Offen**
