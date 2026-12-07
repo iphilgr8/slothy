@@ -59,6 +59,12 @@ export const ArrowUpIcon = ({ size, ...p }: P) => (
 export const ArrowDownIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M12 5v14" /><path d="M6 13l6 6 6-6" /></svg>
 )
+export const DownloadIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" /></svg>
+)
+export const UploadIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 15.5V4.5M7 9l5-5 5 5M5 19.5h14" /></svg>
+)
 export const BackIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M15 5l-7 7 7 7" /></svg>
 )

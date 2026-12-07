@@ -1,0 +1,11 @@
+// Einstellungen für Cloudflare (Workers mit statischen Dateien).
+// Cloudflare baut bei jedem Push mit „npm run build“ und veröffentlicht den Ordner dist/.
+{
+  "name": "slothy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Alle Seiten-Adressen (z. B. /uebungen) auf die App leiten, damit Neuladen keinen 404 gibt
+    "not_found_handling": "single-page-application"
+  }
+}
