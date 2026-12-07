@@ -100,7 +100,7 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 **Fertig**
 - Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
 - Slothy-Maskottchen Level 1–5 als SVG
-- 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
+- 1. Übungsbibliothek: 43 Übungen mit Icons (davon 11 Pilates aus einem YouTube-Video, Training `w-pilates`, wird per Store-Migration v2 bei bestehenden Nutzern ergänzt), Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
 - 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
 - 3. Trainingsmodus `/training/:id` (`src/pages/TrainingPage.tsx`, ohne Navigation): 5 s Bereit machen, Countdown-Ring, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Wdh.-Übungen mit „Fertig“, Töne per Web Audio (`src/lib/sound.ts`) + Vibration, Wake Lock (`src/hooks/useWakeLock.ts`), Beenden mit Rückfrage, Erfolgs-Screen mit Slothy, Konfetti und Level-Fortschritt
 - Erledigte Trainings werden gespeichert (`src/store/history.ts`); Punkte-/Level-Berechnung nach den Regeln oben in `src/lib/level.ts`
@@ -113,6 +113,9 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 
 - Daten sichern/laden auf `/fortschritt` (`src/lib/backup.ts`, `components/BackupCard.tsx`): JSON-Datei mit Übungen, Trainings und Verlauf; Laden ersetzt alles nach Rückfrage
 
+- Training aus Video (`components/workouts/ImportSheet.tsx`, Button „Aus Video-Liste anlegen“ auf `/trainings`): a) Video-Link + eigener Gemini-Schlüssel des Nutzers (`src/lib/gemini.ts`, Schlüssel nur lokal in `src/store/settings.ts`, nicht im Backup), b) ohne KI: Kapitel/Liste einfügen (`src/lib/importList.ts`, erkennt Zeitstempel, „45 s“, „12x“, Pausen, Runden, ordnet vorhandenen Übungen zu inkl. englischer Namen). PWA-Teilen-Ziel: aus der YouTube-App „Teilen → Slothy“ öffnet den Import
+- Video-Ausschnitte je Übung: `Exercise.video` {id, start, end} (YouTube, nur Verweis), abspielbar per `components/exercises/VideoClip.tsx` (youtube-nocookie, lädt erst beim Antippen) in Übungs-Detail, Training-Editor und Übungsauswahl. KI-Import setzt start/end automatisch. Echte Standbilder aus dem Video gehen nicht (bräuchte Server + Video-Download)
+- Lesbarkeit: Übungsnamen werden nicht mehr abgeschnitten; im Training-Editor Namen antippen = Anleitung + Video aufklappen, in der Übungsauswahl (i)-Knopf; im Trainingsmodus Anleitung antippen = ganzer Text
 - Trainingsziel (`src/store/goal.ts`, `src/lib/goal.ts`, `components/goal/`): auf der Startseite ein Training als Ziel wählen, dazu Wochentage + Uhrzeit; Karte „Mein Ziel“ mit Wochenfortschritt und Start-Knopf, Slothy kommentiert das Ziel. Erinnerung ohne Server: Benachrichtigung über den Service Worker (`public/reminder-sw.js`, per Periodic Background Sync – Zeitpunkt bestimmt Android, nur installierte App) und Link „In Google Kalender eintragen“ (wiederkehrender Termin, minutengenau). Ziel ist in der Sicherung enthalten.
 
 **Als Nächstes**

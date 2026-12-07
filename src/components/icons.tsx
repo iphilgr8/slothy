@@ -77,6 +77,21 @@ export const GripIcon = ({ size, ...p }: P) => (
 export const TrophyIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.9" /><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 3.9" /><path d="M12 13v4" /><path d="M8.5 20h7" /></svg>
 )
+export const PasteIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M9 4.5h6v3H9z" /><path d="M15 6h2.5v14h-11V6H9" /><path d="M9.5 12h5M9.5 15.5h3.5" /></svg>
+)
+export const ListIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M9 6.5h11M9 12h11M9 17.5h11" /><circle cx="4.5" cy="6.5" r="1" fill="currentColor" /><circle cx="4.5" cy="12" r="1" fill="currentColor" /><circle cx="4.5" cy="17.5" r="1" fill="currentColor" /></svg>
+)
+export const VideoIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><rect x="3" y="5.5" width="18" height="13" rx="4" /><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" /></svg>
+)
+export const InfoIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5" /><circle cx="12" cy="7.8" r="0.6" fill="currentColor" /></svg>
+)
+export const SparkleIcon = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}><path d="M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" /><path d="M19 3.5v3M17.5 5h3" /></svg>
+)
 export const TargetIcon = ({ size, ...p }: P) => (
   <svg {...base(size)} {...p}><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></svg>
 )

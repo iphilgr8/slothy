@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'motion/react'
 import type { Workout } from '../data/types'
 import { useExercises } from '../store/exercises'
@@ -12,6 +12,9 @@ import SwipeToDelete from '../components/ui/SwipeToDelete'
 import AnimatedList from '../components/ui/AnimatedList'
 import Fab from '../components/ui/Fab'
 import WorkoutCard from '../components/workouts/WorkoutCard'
+import ImportSheet from '../components/workouts/ImportSheet'
+import Button from '../components/ui/Button'
+import { ListIcon } from '../components/icons'
 
 export default function WorkoutsPage() {
   const navigate = useNavigate()
@@ -19,6 +22,18 @@ export default function WorkoutsPage() {
   const { workouts, remove, undoRemove } = useWorkoutStore()
   const [deleted, setDeleted] = useState<{ workout: Workout; index: number } | null>(null)
   const hideDeleted = useCallback(() => setDeleted(null), [])
+  const [importing, setImporting] = useState(false)
+  const [shared, setShared] = useState<string | undefined>()
+  const [params, setParams] = useSearchParams()
+
+  // „Teilen“ aus einer anderen App (z. B. YouTube) landet hier als ?text=…&url=…
+  useEffect(() => {
+    const parts = ['title', 'text', 'url'].map((k) => params.get(k)).filter(Boolean)
+    if (parts.length === 0) return
+    setShared(parts.join('\n'))
+    setImporting(true)
+    setParams({}, { replace: true })
+  }, [params, setParams])
 
   return (
     <div>
@@ -57,7 +72,19 @@ export default function WorkoutsPage() {
         </div>
       )}
 
+      <Button variant="secondary" fullWidth className="mt-5" icon={<ListIcon size={20} />} onClick={() => setImporting(true)}>
+        Aus Video-Liste anlegen
+      </Button>
+
       <Fab label="Neues Training" onClick={() => navigate('/trainings/neu')} />
+      <ImportSheet
+        open={importing}
+        shared={shared}
+        onClose={() => {
+          setImporting(false)
+          setShared(undefined)
+        }}
+      />
 
       <AnimatePresence>
         {deleted && (

@@ -20,7 +20,8 @@ import IconButton from '../components/ui/IconButton'
 import Sheet from '../components/ui/Sheet'
 import ExerciseAvatar from '../components/exercises/ExerciseAvatar'
 import ExercisePicker from '../components/workouts/ExercisePicker'
-import { BackIcon, CheckIcon, CloseIcon, GripIcon, PlusIcon } from '../components/icons'
+import { BackIcon, CheckIcon, CloseIcon, GripIcon, InfoIcon, PlusIcon } from '../components/icons'
+import VideoClip from '../components/exercises/VideoClip'
 
 const emptyWorkout = (): Workout => ({ id: makeId('w'), name: '', items: [], rest: 15, rounds: 1 })
 
@@ -169,6 +170,8 @@ type RowProps = {
 
 function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: item.uid })
+  const [open, setOpen] = useState(false)
+  const hasInfo = !!(item.exercise.instructions || item.exercise.video)
   const reps = item.exercise.measure === 'reps'
   const step = reps ? 1 : 5
   const min = reps ? 1 : 5
@@ -193,8 +196,9 @@ function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
           opacity: listDragging && !isDragging ? 0.85 : 1,
         }}
         transition={spring.bouncy}
-        className="flex items-center gap-2 rounded-3xl bg-white p-2 pr-3"
+        className="rounded-3xl bg-white p-2 pr-3"
       >
+       <div className="flex items-center gap-2">
         <button
           ref={setActivatorNodeRef}
           {...attributes}
@@ -219,7 +223,15 @@ function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
           </motion.span>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-extrabold text-ink">{item.exercise.name}</p>
+          <button
+            type="button"
+            onClick={() => hasInfo && setOpen(!open)}
+            aria-expanded={open}
+            className="flex w-full items-start gap-1 text-left"
+          >
+            <span className="leading-snug font-extrabold break-words text-ink">{item.exercise.name}</span>
+            {hasInfo && <InfoIcon size={18} className={`mt-0.5 shrink-0 ${open ? 'text-forest' : 'text-bark/60'}`} />}
+          </button>
           <div className="mt-1 flex items-center gap-1.5">
             <button className={small} onClick={() => onAmount(Math.max(min, item.amount - step))} disabled={item.amount <= min} aria-label="weniger">−</button>
             <span className="min-w-12 text-center font-extrabold text-ink tabular-nums">
@@ -238,6 +250,23 @@ function ItemRow({ item, index, listDragging, onRemove, onAmount }: RowProps) {
         >
           <CloseIcon size={18} />
         </button>
+       </div>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden"
+            >
+              <div className="px-2 pt-2 pb-1">
+                {item.exercise.instructions && <p className="text-sm leading-relaxed text-bark-dark">{item.exercise.instructions}</p>}
+                {item.exercise.video && <VideoClip video={item.exercise.video} className="mt-3" />}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </motion.li>
   )

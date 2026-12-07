@@ -4,7 +4,8 @@ import { formatAmount } from '../../lib/format'
 import ExerciseAvatar from '../exercises/ExerciseAvatar'
 import Button from '../ui/Button'
 import Chip from '../ui/Chip'
-import { CheckIcon, SearchIcon } from '../icons'
+import { CheckIcon, InfoIcon, SearchIcon } from '../icons'
+import VideoClip from '../exercises/VideoClip'
 
 type Props = { exercises: Exercise[]; onAdd: (ids: string[]) => void }
 
@@ -13,6 +14,7 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Category | null>(null)
   const [picked, setPicked] = useState<string[]>([])
+  const [info, setInfo] = useState<string | null>(null)
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -46,26 +48,43 @@ export default function ExercisePicker({ exercises, onAdd }: Props) {
         {visible.map((e) => {
           const n = picked.indexOf(e.id)
           return (
-            <button
+            <div
               key={e.id}
-              onClick={() => toggle(e.id)}
-              className={`flex items-center gap-3 rounded-2xl p-2 pr-4 text-left press-soft ${
-                n >= 0 ? 'bg-forest-soft ring-2 ring-forest' : 'bg-white'
-              }`}
+              className={`rounded-2xl ${n >= 0 ? 'bg-forest-soft ring-2 ring-forest' : 'bg-white'}`}
             >
-              <ExerciseAvatar exercise={e} size={44} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-extrabold text-ink">{e.name}</p>
-                <p className="text-xs text-bark">{CATEGORIES[e.category].label} · {formatAmount(e)}</p>
+              <div className="flex items-center gap-1 pr-2">
+                <button onClick={() => toggle(e.id)} className="flex min-w-0 flex-1 items-center gap-3 p-2 text-left press-soft">
+                  <ExerciseAvatar exercise={e} size={44} />
+                  <div className="min-w-0 flex-1">
+                    <p className="leading-snug font-extrabold break-words text-ink">{e.name}</p>
+                    <p className="text-xs text-bark">{CATEGORIES[e.category].label} · {formatAmount(e)}</p>
+                  </div>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${
+                      n >= 0 ? 'bg-forest text-white' : 'ring-2 ring-sand'
+                    }`}
+                  >
+                    {n >= 0 ? n + 1 : ''}
+                  </span>
+                </button>
+                {(e.instructions || e.video) && (
+                  <button
+                    onClick={() => setInfo(info === e.id ? null : e.id)}
+                    aria-label={`Anleitung ${e.name}`}
+                    aria-expanded={info === e.id}
+                    className={`press flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${info === e.id ? 'bg-forest text-white' : 'text-bark'}`}
+                  >
+                    <InfoIcon size={20} />
+                  </button>
+                )}
               </div>
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${
-                  n >= 0 ? 'bg-forest text-white' : 'ring-2 ring-sand'
-                }`}
-              >
-                {n >= 0 ? n + 1 : ''}
-              </span>
-            </button>
+              {info === e.id && (
+                <div className="px-3 pb-3">
+                  {e.instructions && <p className="text-sm leading-relaxed text-bark-dark">{e.instructions}</p>}
+                  {e.video && <VideoClip video={e.video} className="mt-3" />}
+                </div>
+              )}
+            </div>
           )
         })}
         {visible.length === 0 && <p className="py-6 text-center text-bark">Keine Übung gefunden.</p>}

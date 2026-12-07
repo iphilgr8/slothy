@@ -13,7 +13,7 @@ export default function ExerciseCard({ exercise, onClick }: Props) {
     >
       <ExerciseAvatar exercise={exercise} size={56} />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-extrabold text-ink">{exercise.name}</p>
+        <p className="leading-snug font-extrabold break-words text-ink">{exercise.name}</p>
         <p className="text-sm text-bark">
           {CATEGORIES[exercise.category].label} · {formatAmount(exercise)}
           {exercise.custom && ' · eigene'}
