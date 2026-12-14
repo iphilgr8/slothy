@@ -2,6 +2,7 @@ import type { Exercise } from '../../data/types'
 import { CATEGORIES } from '../../data/types'
 import { formatAmount } from '../../lib/format'
 import ExerciseAvatar from './ExerciseAvatar'
+import VideoClip from './VideoClip'
 import Button from '../ui/Button'
 import Chip from '../ui/Chip'
 import { ClockIcon, EditIcon, RepeatIcon, TrashIcon } from '../icons'
@@ -22,7 +23,8 @@ export default function ExerciseDetail({ exercise, onEdit, onDelete }: Props) {
           </span>
         </div>
       </div>
-      {exercise.instructions && <p className="mt-5 rounded-3xl bg-white p-5 leading-relaxed shadow-soft">{exercise.instructions}</p>}
+      {exercise.instructions && <p className="mt-5 rounded-3xl bg-card p-5 leading-relaxed shadow-soft">{exercise.instructions}</p>}
+      {exercise.video && <VideoClip video={exercise.video} className="mt-5" />}
 
       <div className="mt-5 flex gap-3">
         <Button variant="danger" fullWidth icon={<TrashIcon size={20} />} onClick={onDelete}>

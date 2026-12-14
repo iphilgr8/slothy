@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react'
 type Tone = 'white' | 'sand' | 'forest' | 'coral' | 'sunny' | 'sky'
 
 const tones: Record<Tone, string> = {
-  white: 'bg-white',
+  white: 'bg-card',
   sand: 'bg-sand',
   forest: 'bg-forest text-white',
   coral: 'bg-coral-soft',

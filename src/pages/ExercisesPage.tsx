@@ -52,7 +52,7 @@ export default function ExercisesPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Übung suchen …"
-          className="h-12 w-full rounded-full bg-white pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
+          className="h-12 w-full rounded-full bg-card pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
         />
       </div>
 

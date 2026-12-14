@@ -5,6 +5,7 @@ import Card from '../components/ui/Card'
 import Chip from '../components/ui/Chip'
 import TextField from '../components/ui/TextField'
 import Stepper from '../components/ui/Stepper'
+import Switch from '../components/ui/Switch'
 import ProgressBar from '../components/ui/ProgressBar'
 import PageHeader from '../components/ui/PageHeader'
 import Slothy, { SLOTHY_LEVELS } from '../components/Slothy'
@@ -38,6 +39,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function DesignPage() {
   const [duration, setDuration] = useState(45)
   const [rounds, setRounds] = useState(3)
+  const [switchOn, setSwitchOn] = useState(true)
   const [filter, setFilter] = useState('Rücken')
   const [level, setLevel] = useState(3)
 
@@ -57,7 +59,7 @@ export default function DesignPage() {
                 key={l.level}
                 onClick={() => setLevel(l.level)}
                 className={`h-9 w-9 rounded-full font-extrabold transition ${
-                  level === l.level ? 'bg-forest text-white' : 'bg-white text-bark-dark'
+                  level === l.level ? 'bg-forest text-white' : 'bg-card text-bark-dark'
                 }`}
               >
                 {l.level}
@@ -173,11 +175,15 @@ export default function DesignPage() {
             <SearchIcon className="absolute top-3 left-4 text-bark" />
             <input
               placeholder="Übung suchen …"
-              className="h-12 w-full rounded-full bg-white pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
+              className="h-12 w-full rounded-full bg-card pr-4 pl-12 ring-2 ring-sand outline-none focus:ring-forest"
             />
           </div>
           <Stepper label="Dauer" value={duration} onChange={setDuration} step={5} min={5} unit="s" />
           <Stepper label="Runden" value={rounds} onChange={setRounds} min={1} max={10} />
+          <div className="flex items-center justify-between rounded-2xl bg-card p-3">
+            <span className="font-bold text-ink">Schalter</span>
+            <Switch label="Schalter" checked={switchOn} onChange={setSwitchOn} />
+          </div>
         </div>
       </Section>
 

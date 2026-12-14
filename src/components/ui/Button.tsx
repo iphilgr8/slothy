@@ -13,7 +13,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 const variants: Record<Variant, string> = {
   primary: 'bg-forest text-white shadow-pop hover:bg-forest-dark',
   accent: 'bg-coral text-white shadow-pop hover:bg-coral-dark',
-  secondary: 'bg-white text-forest ring-2 ring-sand hover:ring-forest/40',
+  secondary: 'bg-card text-forest ring-2 ring-sand hover:ring-forest/40',
   ghost: 'bg-transparent text-bark-dark hover:bg-sand/60',
   danger: 'bg-coral-soft text-coral-dark hover:bg-coral/20',
 }

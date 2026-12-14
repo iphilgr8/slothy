@@ -7,6 +7,16 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Slothy</title>
+    <script>
+      // Dunkelmodus schon vor dem ersten Bild setzen (kein weißes Aufblitzen)
+      try {
+        var t = (JSON.parse(localStorage.getItem('slothy-settings') || '{}').state || {}).theme || 'auto'
+        if (t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1C1712')
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

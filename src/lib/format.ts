@@ -9,8 +9,9 @@ export function formatDuration(seconds: number): string {
 }
 
 /** "45 s" oder "12 Wdh." je nach Übungsart */
-export function formatAmount(e: Pick<Exercise, 'measure' | 'duration' | 'reps'>): string {
-  return e.measure === 'reps' ? `${e.reps ?? 10} Wdh.` : formatDuration(e.duration)
+export function formatAmount(e: Pick<Exercise, 'measure' | 'duration' | 'reps' | 'sides'>): string {
+  const base = e.measure === 'reps' ? `${e.reps ?? 10} Wdh.` : formatDuration(e.duration)
+  return e.sides ? `${base} je Seite` : base
 }
 
 /** Einfache ID – crypto.randomUUID gibt es im WLAN-Test (http) nicht */

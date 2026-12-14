@@ -24,14 +24,28 @@ export type Exercise = {
   duration: number
   /** Anzahl Wiederholungen (bei measure 'reps') */
   reps?: number
+  /** true = wird nacheinander links und rechts gemacht; Dauer/Wiederholungen gelten je Seite */
+  sides?: boolean
   /** kurze Anleitung, 2–3 Sätze */
   instructions: string
   /** Schlüssel des Icons aus EXERCISE_POSES; leer = kein Icon */
   icon?: string
   /** eigenes Bild (verkleinert, als data-URL) – hat Vorrang vor icon */
   image?: string
+  /** Stelle in einem YouTube-Video, an der die Übung gezeigt wird */
+  video?: ExerciseVideo
   /** true = vom Nutzer angelegt */
   custom?: boolean
+}
+
+/** Verknüpftes YouTube-Video (nur Verweis, das Video selbst wird nicht gespeichert) */
+export type ExerciseVideo = {
+  /** YouTube-Video-ID, z. B. FPC0xK5TQoA */
+  id: string
+  /** Startzeit in Sekunden */
+  start?: number
+  /** Ende des Ausschnitts in Sekunden (Video stoppt dort) */
+  end?: number
 }
 
 /** Eine Übung innerhalb eines Trainingsplans */

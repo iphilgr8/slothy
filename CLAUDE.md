@@ -82,7 +82,8 @@ verspannt bis aufrecht und topfit.
 - `npm run icons` – PNG-App-Icons aus `public/icon.svg` neu erzeugen (nach Änderung am Icon)
 - `npm run qr` – QR-Code der Handy-Adresse (im Terminal + `qr.png`), nach jedem Start zeigen
 - GitHub: https://github.com/iphilgr8/slothy (Branch `main`), nach jedem fertigen Schritt committen und pushen
-- Online (Cloudflare Workers, Einstellungen in `wrangler.jsonc`): https://slothy.slothy.workers.dev – baut automatisch bei jedem Push auf `main`, sobald GitHub im Cloudflare-Dashboard verbunden ist; sonst von Philipps PC mit `npx wrangler deploy` (dort angemeldet)
+- Online (Cloudflare Workers, baut automatisch bei jedem Merge in `main`): https://slothy.slothy.workers.dev
+- Versionsnummer: `APP_VERSION` in `src/version.ts` bei JEDER Veröffentlichung in `main` um 1 erhöhen und dem Nutzer nennen („Version 16 ist online“); sichtbar auf `/fortschritt` unter Einstellungen
 - Code liegt in `src/`: Seiten in `src/pages/`, Bausteine in `src/components/`, Farben/Schrift in `src/index.css`
 - Daten: Typen + mitgelieferte Übungen in `src/data/`, lokaler Speicher (zustand + persist/localStorage) in `src/store/`; IDs mitgelieferter Übungen nie ändern
 - Übungs-Icons: Figuren-Posen in `src/components/ExerciseIcon.tsx` (64×64, Slothy-Farben)
@@ -94,13 +95,13 @@ verspannt bis aufrecht und topfit.
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
 - Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Cloudflare-Link)
 
-## Aktueller Stand (zuletzt aktualisiert: 07.12.2026)
+## Aktueller Stand (zuletzt aktualisiert: 14.12.2026, Version 16)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
-- Projektgerüst, Design-System (`/design`), PWA, Deploy auf Cloudflare Workers (07.12.2026 von Netlify umgezogen, Netlify war nur Demo und wird gelöscht)
+- Projektgerüst, Design-System (`/design`), PWA, Deploy auf Cloudflare Workers (07.12.2026 von Netlify umgezogen, Netlify war nur Demo und ist gelöscht)
 - Slothy-Maskottchen Level 1–5 als SVG
-- 1. Übungsbibliothek: 32 Übungen mit Icons, Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
+- 1. Übungsbibliothek: 43 Übungen mit Icons (davon 11 Pilates aus einem YouTube-Video, Training `w-pilates`, wird per Store-Migration v2 bei bestehenden Nutzern ergänzt), Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
 - 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
 - 3. Trainingsmodus `/training/:id` (`src/pages/TrainingPage.tsx`, ohne Navigation): 5 s Bereit machen, Countdown-Ring, Pausen-Timer, Vorschau, Pause/Weiter/Überspringen, Wdh.-Übungen mit „Fertig“, Töne per Web Audio (`src/lib/sound.ts`) + Vibration, Wake Lock (`src/hooks/useWakeLock.ts`), Beenden mit Rückfrage, Erfolgs-Screen mit Slothy, Konfetti und Level-Fortschritt
 - Erledigte Trainings werden gespeichert (`src/store/history.ts`); Punkte-/Level-Berechnung nach den Regeln oben in `src/lib/level.ts`
@@ -113,8 +114,14 @@ Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes komm
 
 - Daten sichern/laden auf `/fortschritt` (`src/lib/backup.ts`, `components/BackupCard.tsx`): JSON-Datei mit Übungen, Trainings und Verlauf; Laden ersetzt alles nach Rückfrage
 
+- Training aus Video (`components/workouts/ImportSheet.tsx`, Button „Aus Video-Liste anlegen“ auf `/trainings`): a) Video-Link + eigener Gemini-Schlüssel des Nutzers (`src/lib/gemini.ts`, Schlüssel nur lokal in `src/store/settings.ts`, nicht im Backup), b) ohne KI: Kapitel/Liste einfügen (`src/lib/importList.ts`, erkennt Zeitstempel, „45 s“, „12x“, Pausen, Runden, ordnet vorhandenen Übungen zu inkl. englischer Namen). PWA-Teilen-Ziel: aus der YouTube-App „Teilen → Slothy“ öffnet den Import
+- Video-Ausschnitte je Übung: `Exercise.video` {id, start, end} (YouTube, nur Verweis), abspielbar per `components/exercises/VideoClip.tsx` (youtube-nocookie, lädt erst beim Antippen) in Übungs-Detail, Training-Editor und Übungsauswahl. KI-Import setzt start/end automatisch. Echte Standbilder aus dem Video gehen nicht (bräuchte Server + Video-Download)
+- Lesbarkeit: Übungsnamen werden nicht mehr abgeschnitten; im Training-Editor Namen antippen = Anleitung + Video aufklappen, in der Übungsauswahl (i)-Knopf; im Trainingsmodus Anleitung antippen = ganzer Text
+- Trainingsziel (`src/store/goal.ts`, `src/lib/goal.ts`, `components/goal/`): auf der Startseite ein Training als Ziel wählen, dazu Wochentage + Uhrzeit; Karte „Mein Ziel“ mit Wochenfortschritt und Start-Knopf, Slothy kommentiert das Ziel. Erinnerung ohne Server: Benachrichtigung über den Service Worker (`public/reminder-sw.js`, per Periodic Background Sync – Zeitpunkt bestimmt Android, nur installierte App) und Link „In Google Kalender eintragen“ (wiederkehrender Termin, minutengenau). Ziel ist in der Sicherung enthalten.
+
+- Version 15 (Verbesserungen V1–V9): Übung neu starten (Knopf links neben Pause), Links/Rechts-Übungen (`Exercise.sides`, Dauer/Wdh. je Seite, im Training links → 5 s Seitenwechsel → rechts, `src/lib/session.ts`), Slothy als eingebettetes SVG mit einzeln animierten Teilen (Klassen `sl-head`, `sl-eyes`, `sl-arm-l/-r`, `sl-body`, `sl-happy`/`sl-sad`/`sl-stress` in den SVGs, Bewegungen in `index.css`; `mood` normal/happy/cheer), Jubel nach jeder Übung und auf dem Erfolgs-Screen (immer fröhlich, auch Level 1), Plus-Button per Portal (hüpfte beim Seitenwechsel), Sprachansage (`src/lib/speech.ts`, an/aus im Training und in den Einstellungen), Pause +10 s und Vorschau der nächsten Übung, Vibration in den letzten 3 s, Dunkelmodus Hell/Auto/Dunkel (`src/lib/theme.ts`, Farben unter `html.dark` in `index.css`; Flächen heißen `bg-card` statt `bg-white`)
+
 **Als Nächstes**
-- GitHub-Repo im Cloudflare-Dashboard verbinden (Workers & Pages → slothy → Settings → Build → Connect), falls noch nicht geschehen
 - danach Feedback vom Handy einarbeiten; später Version 2 (Push-Erinnerungen)
 
 **Offen**

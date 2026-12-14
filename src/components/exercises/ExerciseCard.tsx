@@ -9,11 +9,11 @@ export default function ExerciseCard({ exercise, onClick }: Props) {
   return (
     <button
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-3xl bg-white p-3 pr-5 text-left shadow-soft press-soft"
+      className="flex w-full items-center gap-4 rounded-3xl bg-card p-3 pr-5 text-left shadow-soft press-soft"
     >
       <ExerciseAvatar exercise={exercise} size={56} />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-extrabold text-ink">{exercise.name}</p>
+        <p className="leading-snug font-extrabold break-words text-ink">{exercise.name}</p>
         <p className="text-sm text-bark">
           {CATEGORIES[exercise.category].label} · {formatAmount(exercise)}
           {exercise.custom && ' · eigene'}

@@ -13,6 +13,7 @@ import SwipeToDelete from '../components/ui/SwipeToDelete'
 import AnimatedList from '../components/ui/AnimatedList'
 import Slothy from '../components/Slothy'
 import BackupCard from '../components/BackupCard'
+import SettingsCard from '../components/SettingsCard'
 import { BackIcon, CheckIcon, ClockIcon, FlameIcon, TrophyIcon } from '../components/icons'
 
 const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
@@ -44,6 +45,7 @@ export default function ProgressPage() {
           <Button className="mt-5" onClick={() => navigate('/trainings')}>Training aussuchen</Button>
         </div>
         <BackupCard />
+        <SettingsCard />
       </div>
     )
   }
@@ -73,7 +75,7 @@ export default function ProgressPage() {
               setDeleted(s)
             }}
           >
-            <div className="flex items-center gap-3 rounded-3xl bg-white p-3 pr-4 shadow-soft">
+            <div className="flex items-center gap-3 rounded-3xl bg-card p-3 pr-4 shadow-soft">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-forest-soft text-forest"><CheckIcon size={22} /></div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-extrabold text-ink">{s.name}</p>
@@ -93,6 +95,7 @@ export default function ProgressPage() {
       <p className="mt-3 text-center text-xs text-bark">Versehentlich gespeichert? Eintrag nach links wischen.</p>
 
       <BackupCard />
+      <SettingsCard />
 
       <AnimatePresence>
         {deleted && (
@@ -166,7 +169,7 @@ function Calendar({ sessions }: { sessions: Session[] }) {
   }
 
   return (
-    <section className="mt-6 overflow-hidden rounded-3xl bg-white p-4 shadow-soft">
+    <section className="mt-6 overflow-hidden rounded-3xl bg-card p-4 shadow-soft">
       <div className="mb-3 flex items-center justify-between">
         <button onClick={() => go(-1)} disabled={!canBack} aria-label="Vorheriger Monat" className="press flex h-9 w-9 items-center justify-center rounded-full bg-sand text-bark-dark disabled:opacity-30">
           <BackIcon size={18} />
@@ -212,7 +215,7 @@ function Calendar({ sessions }: { sessions: Session[] }) {
                   transition={{ ...spring.bouncy, delay: n ? 0.1 + i * 0.012 : 0 }}
                   className={`relative flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold tabular-nums ${
                     n ? 'bg-forest text-white' : future ? 'text-bark/40' : 'text-bark-dark'
-                  } ${isToday ? 'ring-2 ring-coral ring-offset-2' : ''}`}
+                  } ${isToday ? 'ring-2 ring-coral ring-offset-2 ring-offset-card' : ''}`}
                 >
                   {i + 1}
                   {n > 1 && (

@@ -14,7 +14,7 @@ export default function Stepper({ label, value, onChange, min = 0, max = 999, st
   const btn =
     'flex h-11 w-11 items-center justify-center rounded-full bg-sand text-2xl font-extrabold text-bark-dark press disabled:opacity-30'
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl bg-white p-2 pl-4 ring-2 ring-sand">
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-card p-2 pl-4 ring-2 ring-sand">
       <span className="text-sm font-bold text-bark-dark">{label}</span>
       <div className="flex items-center gap-2">
         <button type="button" className={btn} onClick={() => set(value - step)} disabled={value <= min} aria-label={`${label} verringern`}>

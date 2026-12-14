@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
 import { useHistoryStore } from '../store/history'
 import { useWorkoutStore } from '../store/workouts'
 import { useExercises } from '../store/exercises'
+import { useGoalStore } from '../store/goal'
+import { goalComment } from '../lib/goal'
 import { greeting, overview, slothyComment } from '../lib/stats'
 import { resolveItems, workoutSummary } from '../lib/workout'
 import { unlockAudio } from '../lib/sound'
@@ -12,6 +14,9 @@ import Slothy from '../components/Slothy'
 import LevelCard from '../components/LevelCard'
 import IconButton from '../components/ui/IconButton'
 import { FlameIcon, PlayIcon } from '../components/icons'
+import GoalCard, { GoalPrompt } from '../components/goal/GoalCard'
+import GoalSheet from '../components/goal/GoalSheet'
+import Toast from '../components/ui/Toast'
 
 /** Sprüche, wenn man Slothy antippt */
 const POKES = [
@@ -32,7 +37,15 @@ export default function HomePage() {
   const [poke, setPoke] = useState<number | null>(null)
   const controls = useAnimationControls()
 
-  const comment = poke === null ? slothyComment(o) : POKES[poke % POKES.length]
+  const goal = useGoalStore((s) => s.goal)
+  const goalWorkout = goal ? workouts.find((w) => w.id === goal.workoutId) : undefined
+  const goalItems = goalWorkout ? resolveItems(goalWorkout.items, exercises) : []
+  const [goalOpen, setGoalOpen] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const hideToast = useCallback(() => setToast(null), [])
+
+  const comment =
+    poke !== null ? POKES[poke % POKES.length] : ((goal && goalWorkout && goalComment(goal, goalWorkout, sessions)) ?? slothyComment(o))
 
   // Vorschlag: zuletzt gemachtes Training, sonst das erste
   const lastId = sessions.at(-1)?.workoutId
@@ -58,7 +71,7 @@ export default function HomePage() {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ ...spring.bouncy, delay: 0.2 }}
-          className={`flex items-center gap-1 rounded-full px-3 py-1.5 font-extrabold shadow-soft ${o.streak > 0 ? 'bg-coral text-white' : 'bg-white text-bark'}`}
+          className={`flex items-center gap-1 rounded-full px-3 py-1.5 font-extrabold shadow-soft ${o.streak > 0 ? 'bg-coral text-white' : 'bg-card text-bark'}`}
           title="Tage in Folge mit Training"
         >
           <FlameIcon size={18} />
@@ -76,10 +89,10 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.95, transition: { duration: 0.12 } }}
             transition={spring.bouncy}
-            className="relative max-w-xs rounded-3xl bg-white px-5 py-3 text-center font-bold text-ink shadow-soft"
+            className="relative max-w-xs rounded-3xl bg-card px-5 py-3 text-center font-bold text-ink shadow-soft"
           >
             {comment}
-            <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-white" />
+            <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-card" />
           </motion.div>
         </AnimatePresence>
         <motion.button
@@ -97,7 +110,20 @@ export default function HomePage() {
 
       <LevelCard level={o.level} inLevel={o.inLevel} points={o.points} />
 
-      {suggestion && suggestionItems.length > 0 && (
+      {goal && goalWorkout ? (
+        <GoalCard
+          goal={goal}
+          workout={goalWorkout}
+          items={goalItems}
+          sessions={sessions}
+          onStart={() => start(goalWorkout.id)}
+          onEdit={() => setGoalOpen(true)}
+        />
+      ) : (
+        <GoalPrompt onSet={() => setGoalOpen(true)} />
+      )}
+
+      {!goalWorkout && suggestion && suggestionItems.length > 0 && (
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -123,6 +149,9 @@ export default function HomePage() {
       <button onClick={() => navigate('/trainings')} className="mt-3 block w-full text-center text-sm font-bold text-forest underline-offset-4 hover:underline">
         Alle Trainings ansehen
       </button>
+
+      <GoalSheet open={goalOpen} onClose={() => setGoalOpen(false)} onSaved={setToast} />
+      <AnimatePresence>{toast && <Toast key={toast} message={toast} onClose={hideToast} duration={3000} />}</AnimatePresence>
     </div>
   )
 }

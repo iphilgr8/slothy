@@ -7,7 +7,7 @@ export default function PagePlaceholder({ title, text, children }: Props) {
   return (
     <section>
       <PageHeader title={title} />
-      <div className="rounded-3xl border-2 border-dashed border-bark/30 bg-white/60 p-8 text-center text-bark">
+      <div className="rounded-3xl border-2 border-dashed border-bark/30 bg-card/60 p-8 text-center text-bark">
         {text}
       </div>
       {children}

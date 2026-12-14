@@ -8,7 +8,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const tones = {
-  light: 'bg-white text-bark-dark ring-2 ring-sand hover:ring-forest/40',
+  light: 'bg-card text-bark-dark ring-2 ring-sand hover:ring-forest/40',
   forest: 'bg-forest text-white shadow-pop hover:bg-forest-dark',
   coral: 'bg-coral text-white shadow-pop hover:bg-coral-dark',
 }

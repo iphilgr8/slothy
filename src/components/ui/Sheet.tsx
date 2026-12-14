@@ -32,7 +32,7 @@ export default function Sheet({ open, onClose, title, children }: Props) {
       {open && (
         <div className="fixed inset-0 z-30 flex items-end justify-center">
           <motion.div
-            className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-night/40 backdrop-blur-[2px]"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
