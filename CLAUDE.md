@@ -14,7 +14,7 @@ verspannt bis aufrecht und topfit.
 - vite-plugin-pwa (auf dem Home-Bildschirm installierbar, offline nutzbar)
 - Daten: lokal im Browser (z. B. Zustand mit persist-Middleware oder IndexedDB)
 - Styling: Tailwind CSS
-- Veröffentlichung: GitHub-Repo, automatisch deployt über Netlify oder Vercel (HTTPS nötig für PWA)
+- Veröffentlichung: GitHub-Repo, automatisch deployt über Cloudflare Workers (HTTPS nötig für PWA)
 - Mobile-first, Zielgerät Android mit Chrome, Hochformat
 - Oberfläche auf Deutsch
 
@@ -93,13 +93,13 @@ verspannt bis aufrecht und topfit.
 - Selbstständig arbeiten, nur das Wichtigste fragen; Entscheidungen kurz in der Zusammenfassung nennen
 - Ich bin Einsteiger: wenn ich etwas tun muss, knapp aber genau sagen was (welches Fenster, welcher Befehl, was anklicken)
 - Von dir aus Hinweise geben, wie ich dir die Arbeit leichter machen kann
-- Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Netlify-Link)
+- Ich teste meist am Handy: nach jedem Schritt sagen, wie ich es ansehen kann (lokal: QR-Code, online: Cloudflare-Link)
 
-## Aktueller Stand (zuletzt aktualisiert: 07.12.2026, Version 15)
+## Aktueller Stand (zuletzt aktualisiert: 14.12.2026, Version 16)
 Am Ende jeder Sitzung hier festhalten, was fertig ist und was als Nächstes kommt.
 
 **Fertig**
-- Projektgerüst, Design-System (`/design`), PWA, Netlify-Deploy
+- Projektgerüst, Design-System (`/design`), PWA, Deploy auf Cloudflare Workers (07.12.2026 von Netlify umgezogen, Netlify war nur Demo und ist gelöscht)
 - Slothy-Maskottchen Level 1–5 als SVG
 - 1. Übungsbibliothek: 43 Übungen mit Icons (davon 11 Pilates aus einem YouTube-Video, Training `w-pilates`, wird per Store-Migration v2 bei bestehenden Nutzern ergänzt), Suche, Filter, eigene Übungen (Dauer oder Wiederholungen, eigenes Foto), Wischen zum Löschen mit Rückgängig
 - 2. Trainingspläne: Liste mit 3 Startplänen (`src/data/workouts.ts`, Store `src/store/workouts.ts`), Editor unter `/trainings/:id` bzw. `/trainings/neu` (Name, Pause, Runden, Reihenfolge per Drag & Drop am Griff mit dnd-kit, Dauer/Wdh. je Übung, Übungen per Mehrfachauswahl hinzufügen), Wischen zum Löschen
